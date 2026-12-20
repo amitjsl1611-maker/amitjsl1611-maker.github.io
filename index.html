@@ -8,9 +8,10 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 
   <style>
     *, *::before, *::after {
@@ -28,8 +29,8 @@
       --white:       #FFFFFF;
       --border:      rgba(13,13,13,0.1);
 
-      --font-display: 'Rethink Sans', sans-serif;
-      --font-body:    'Rethink Sans', sans-serif;
+      --font-display: 'Hanken Grotesk', sans-serif;
+      --font-body:    'Hanken Grotesk', sans-serif;
 
       --nav-h:     72px;
       --max-w:     1200px;
@@ -37,11 +38,11 @@
       --section-v: 128px;
     }
 
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: auto; }
 
     body {
       font-family: var(--font-body);
-      background: var(--bg);
+      background: #fff;
       color: var(--text);
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
@@ -175,7 +176,7 @@
       top: 0; right: 0;
       width: clamp(300px, 42vw, 480px);
       height: 100%;
-      background: #fff;
+      background: var(--orange);
       display: flex;
       flex-direction: column;
       padding: 96px 48px 48px;
@@ -196,7 +197,7 @@
       margin: 0; padding: 0;
       display: flex;
       flex-direction: column;
-      gap: 0.25rem;
+      gap: 3rem;
     }
 
     .sm-panel-itemWrap {
@@ -208,10 +209,10 @@
     .sm-panel-item {
       position: relative;
       display: inline-block;
-      color: #0D0D0D;
+      color: #fff;
       font-family: var(--font-display);
       font-weight: 800;
-      font-size: clamp(40px, 5vw, 64px);
+      font-size: clamp(32px, 4vw, 48px);
       line-height: 1;
       letter-spacing: -0.03em;
       text-transform: uppercase;
@@ -220,7 +221,7 @@
       transition: color 0.2s ease;
     }
 
-    .sm-panel-item:hover { color: var(--sm-accent); }
+    .sm-panel-item:hover { color: #0D0D0D; }
 
     .sm-panel-itemLabel {
       display: inline-block;
@@ -237,20 +238,41 @@
       top: 0.12em; right: 0.4em;
       font-size: 13px;
       font-weight: 500;
-      color: var(--sm-accent);
+      color: rgba(255,255,255,0.55);
       letter-spacing: 0;
       pointer-events: none;
       opacity: var(--sm-num-opacity, 0);
     }
 
+    /* Inline contact links (below Contact nav item) */
+    .sm-inline-links {
+      display: flex;
+      gap: 20px;
+      padding: 8px 0 4px;
+    }
+
+    .sm-inline-link {
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.65);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: color 0.2s ease;
+    }
+
+    .sm-inline-link:hover { color: #fff; }
+
     /* Socials */
     .sm-socials {
       margin-top: auto;
-      padding-top: 40px;
+      padding-top: 32px;
+      border-top: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .sm-socials-row {
       display: flex;
-      flex-direction: column;
-      gap: 12px;
-      border-top: 1px solid rgba(13,13,13,0.08);
+      align-items: center;
+      gap: 24px;
     }
 
     .sm-socials-title {
@@ -258,7 +280,7 @@
       font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--sm-accent);
+      color: rgba(255,255,255,0.55);
       margin: 0;
     }
 
@@ -273,13 +295,13 @@
     .sm-socials-link {
       font-size: 13px;
       font-weight: 600;
-      color: #0D0D0D;
+      color: #fff;
       text-decoration: none;
       transition: color 0.2s ease, opacity 0.2s ease;
     }
 
-    .sm-socials-list:hover .sm-socials-link { opacity: 0.35; }
-    .sm-socials-list:hover .sm-socials-link:hover { opacity: 1; color: var(--sm-accent); }
+    .sm-socials-list:hover .sm-socials-link { opacity: 0.45; }
+    .sm-socials-list:hover .sm-socials-link:hover { opacity: 1; color: #fff; }
 
     @media (max-width: 768px) {
       .staggered-menu-header { padding: 24px; }
@@ -297,6 +319,18 @@
       position: relative;
       padding: calc(var(--nav-h) + 48px) 56px 0;
       overflow: hidden;
+      background: #FAFAF8;
+    }
+
+    /* Plus-mark grid behind the hero, same 28px pitch as the Nabh Drishti page */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cpath d='M13 14h3M14.5 12.5v3' stroke='%230D0D0D' stroke-opacity='.18'/%3E%3C/svg%3E") center top / 28px 28px;
+      -webkit-mask-image: linear-gradient(to bottom, #000 75%, transparent);
+              mask-image: linear-gradient(to bottom, #000 75%, transparent);
     }
 
     .hero-inner {
@@ -314,13 +348,30 @@
     .hero-sub  { display: none; }
     .hero-ctas { display: none; }
 
-    /* Coins visual */
+    /* Hero block: h1 + coins stacked and centred */
+    .hero-block {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      max-width: 1100px;
+      margin-top: 80px;
+    }
+
+    .hero-headline {
+      position: relative;
+      z-index: 2;
+      margin-bottom: 0;
+    }
+
+    /* Coins sit over the H1 */
     .hero-coins {
       position: relative;
       width: 100%;
-      max-width: 700px;
-      margin: -40px auto 0;
-      z-index: 5;
+      max-width: 680px;
+      margin-top: -60px;
+      z-index: 10;
       pointer-events: none;
     }
 
@@ -328,13 +379,6 @@
       width: 100%;
       height: auto;
       display: block;
-    }
-
-    /* H1 sits above coins, second line overlaps */
-    .hero-headline {
-      position: relative;
-      z-index: 20;
-      margin-bottom: 0;
     }
 
     /* Page-load hero entry */
@@ -363,8 +407,8 @@
 
     h1 {
       font-family: var(--font-display);
-      font-size: clamp(48px, 7.5vw, 112px);
-      font-weight: 800;
+      font-size: 96px;
+      font-weight: 600;
       line-height: 1.04;
       letter-spacing: -0.03em;
       color: var(--text);
@@ -480,6 +524,13 @@
       background: transparent;
       -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
       mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+      opacity: 1;
+      transition: opacity 0.35s ease;
+    }
+
+    .marquee-wrap.ticker-hidden {
+      opacity: 0;
+      pointer-events: none;
     }
 
     .marquee-track {
@@ -531,38 +582,163 @@
 
     /* ─── SELECTED WORKS ──────────────────────────── */
     .works {
-      padding: var(--section-v) 56px;
+      background: #fff;
+      padding: 96px 0;
+    }
+
+    .works-inner {
       max-width: calc(var(--max-w) + 112px);
       margin: 0 auto;
+    }
+    .works .bento { padding: 0 56px; }
+
+    .works-header {
+      padding: 0 56px;
+      margin-bottom: 24px;
+    }
+
+    .works-nav {
+      display: flex;
+      gap: 12px;
+      justify-content: flex-end;
+      padding: 0 56px;
+      margin-bottom: 24px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .works-nav-btn {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: rgba(255,255,255,0.07);
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .works-nav-btn:hover { background: var(--orange); border-color: var(--orange); color: #fff; }
+    .works-nav-btn:active { transform: scale(0.95); }
+    .works-nav-btn svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 2; fill: none; }
+
+
+    /* Carousel track */
+    .works-track-wrap {
+      overflow: hidden;
+      padding: 0 56px 20px;
+    }
+
+    .works-track {
+      display: flex;
+      gap: 20px;
+      transition: transform 0.55s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    /* Individual work card */
+    .wcard {
+      flex: 0 0 295px;
+      width: 295px;
+      height: 490px;
+      background: #fff;
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .wcard { transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease; }
+    .wcard:hover { box-shadow: 0 24px 56px rgba(255,85,51,0.35); background: var(--orange); }
+    .wcard:hover .wcard-title { color: #fff; }
+    .wcard:hover .wcard-desc  { color: rgba(255,255,255,0.75); }
+    .wcard:active { transform: scale(0.98); }
+
+    .wcard-body {
+      padding: 48px 24px 0;
+    }
+
+    .wcard-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+
+    .wcard-tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(13,13,13,0.45);
+      background: rgba(13,13,13,0.07);
+      padding: 4px 10px;
+      border-radius: 100px;
+    }
+
+    .wcard-title {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: #0D0D0D;
+      margin-bottom: 8px;
+    }
+
+    .wcard-desc {
+      font-size: 16px;
+      font-weight: 400;
+      color: rgba(13,13,13,0.55);
+      line-height: 1.65;
+    }
+
+    .wcard-img {
+      flex: 1;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      overflow: hidden;
+      background: transparent;
+      padding: 0 8px 20px;
+    }
+
+    .wcard-img img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      object-position: center bottom;
+      mix-blend-mode: multiply;
+      transform: scale(1.5);
+      transform-origin: center bottom;
     }
 
     .section-header { margin-bottom: 56px; }
 
     .section-eyebrow {
       font-family: var(--font-body);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.18em;
+      font-size: 14px;
+      font-weight: 400;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--orange);
+      color: rgba(13,13,13,0.38);
       margin-bottom: 16px;
     }
 
     .section-title {
-      font-family: var(--font-display);
-      font-size: clamp(32px, 3.8vw, 52px);
-      font-weight: 700;
-      line-height: 1.08;
-      letter-spacing: -0.03em;
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: clamp(36px, 4.5vw, 64px);
+      font-weight: 400;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
       color: var(--text);
       margin-bottom: 16px;
     }
 
     .section-desc {
       font-family: var(--font-body);
-      font-size: 14px;
-      color: var(--text-muted);
-      line-height: 1.75;
+      font-size: 16px;
+      font-weight: 400;
+      color: rgba(13,13,13,0.55);
+      line-height: 1.65;
       max-width: 460px;
     }
 
@@ -584,27 +760,21 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      overflow: hidden;
+      overflow: visible;
     }
 
     /* ── Wave layout ── */
     .approach-wave-wrap {
       position: relative;
       height: 420px;
-      margin-top: 40px;
+      margin-top: 0;
       overflow: visible;
     }
 
     /* Ghost numbers hidden until node reveals */
     /* Shared ghost styles */
     .approach-ghost {
-      font-family: var(--font-display);
-      font-size: 200px;
-      font-weight: 800;
-      line-height: 1;
-      letter-spacing: -0.06em;
-      pointer-events: none;
-      user-select: none;
+      display: none;
     }
 
     /* Node groups — start hidden, pop in when path reaches them */
@@ -632,8 +802,9 @@
 
     .approach-step {
       position: absolute;
-      width: 240px;
+      width: 300px;
       z-index: 2;
+      text-align: left;
     }
 
     /* Ghost number lives inside each step, positioned behind text */
@@ -651,26 +822,27 @@
     .approach-step h3,
     .approach-step p { position: relative; z-index: 1; }
 
-    /* Clear zones — well away from the path */
-    .step-1 { top: 4%;  left: 0; }
-    .step-2 { top: 62%; left: 44%; }
-    .step-3 { top: 4%;  right: 0; }
+    /* Text blocks centred under their respective SVG nodes */
+    .step-1 { top: 86%; left: 17.5%; transform: translateX(calc(-50% + 24px)); }
+    .step-2 { top: 86%; left: 50%;   transform: translateX(calc(-50% + 24px)); }
+    .step-3 { top: 86%; left: 78.3%; transform: translateX(calc(-50% + 48px)); }
 
     .approach-step h3 {
       font-family: var(--font-display);
-      font-size: clamp(17px, 1.5vw, 20px);
-      font-weight: 700;
-      line-height: 1.15;
-      letter-spacing: -0.025em;
+      font-size: 20px;
+      font-weight: 500;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
       color: var(--text);
       margin-bottom: 10px;
     }
 
     .approach-step p {
       font-family: var(--font-body);
-      font-size: 13px;
-      line-height: 1.7;
-      color: var(--text-muted);
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.65;
+      color: rgba(13,13,13,0.55);
     }
 
     @media (max-width: 1024px) {
@@ -714,7 +886,7 @@
     /* ── Base card ── */
     .card {
       background: var(--white);
-      border-radius: 18px;
+      border-radius: 0;
       overflow: hidden;
       text-decoration: none;
       color: inherit;
@@ -751,6 +923,10 @@
 
     /* ── Inset style (image top, white body below) ── */
     .card-img {
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display); font-size: 52px; font-weight: 800; letter-spacing: -0.04em;
+      color: rgba(220,80,30,0.22);
+      background: linear-gradient(145deg, #FFF6F0 0%, #FFEADE 60%, #FFD9C0 100%);
       flex: 0 0 58%;
       position: relative;
       overflow: hidden;
@@ -791,6 +967,93 @@
 
     .card.revealed:hover .card-img img { transform: scale(1.04); }
 
+
+    /* ── Device cards: real screens on a coloured stage ── */
+    .card-img.stage { background: #E3E3E1; }
+    .card-img.stage::before {
+      content: ''; position: absolute; inset: 0; background: #FF5533;
+      transform: scaleX(0); transform-origin: left center;
+      transition: transform 0.7s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+    .card.revealed:hover .card-img.stage::before { transform: scaleX(1); }
+    @media (prefers-reduced-motion: reduce) { .card-img.stage::before { transition: none; } }
+    .stage .ph {
+      position: absolute; top: 9%; width: 30%; max-width: 200px;
+      filter: drop-shadow(0 28px 36px rgba(0,0,0,0.35));
+      transition: transform 0.65s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .stage .ph img { position: static !important; width: 100% !important; height: auto !important; display: block; border-radius: 0 !important; transform: none !important; }
+    .stage .ph.frame { aspect-ratio: 375/812; border-radius: 9% / 4.2%; background: #0b0b0c; padding: 2.6%; box-shadow: inset 0 0 0 1.5px #3a3a3d; }
+    .stage .ph.frame img { height: 100% !important; object-fit: cover; border-radius: 7% / 3.4% !important; }
+    .stage .ph.a { left: 17%; transform: translateY(0) rotate(-4deg); }
+    .stage .ph.b { left: 45%; top: 17%; transform: rotate(3deg); }
+    .stage .ph.c { left: 69%; top: 6%; transform: rotate(5deg); }
+    .card.revealed:hover .stage .ph.a { transform: translateY(-12px) rotate(-5deg); }
+    .card.revealed:hover .stage .ph.b { transform: translateY(-18px) rotate(4deg); }
+    .card.revealed:hover .stage .ph.c { transform: translateY(-10px) rotate(6deg); }
+    /* VW: thin bezels, tighter spread so no phone runs off the card */
+    .stage.vw .ph { width: 28%; }
+    .stage.vw .ph.frame { padding: 1.4%; border-radius: 8% / 3.7%; box-shadow: inset 0 0 0 1px #4a4a4d; }
+    .stage.vw .ph.frame img { border-radius: 6.6% / 3.1% !important; }
+    .stage.vw .ph.a { left: 8%; top: 12%; }
+    .stage.vw .ph.b { left: 36%; top: 20%; }
+    .stage.vw .ph.c { left: 63%; top: 8%; }
+    .card.revealed:hover .stage.vw .ph.a { transform: translateY(-12px) rotate(-5deg); }
+    @media (max-width: 700px) { .stage .ph { width: 34%; } .stage .ph.a{left:8%} .stage .ph.b{left:38%} .stage .ph.c{display:none} }
+
+    /* laptop / window variants */
+    .stage .lap { position: absolute; width: 62%; filter: drop-shadow(0 24px 30px rgba(0,0,0,0.3)); transition: transform 0.65s cubic-bezier(0.23,1,0.32,1); }
+    .stage .lap img { position: static !important; width: 100% !important; height: auto !important; border-radius: 0 !important; transform: none !important; display:block; }
+    .stage .lap.a { left: 6%; top: 8%; transform: rotate(-3deg); }
+    .stage .lap.b { left: 30%; top: 26%; transform: rotate(2deg); }
+    .card.revealed:hover .stage .lap.a { transform: translateY(-12px) rotate(-4deg); }
+    .card.revealed:hover .stage .lap.b { transform: translateY(-16px) rotate(3deg); }
+    .stage .win { position: absolute; left: 7%; top: 9%; width: 62%; aspect-ratio: 16/10; border-radius: 10px; overflow: hidden; background: #fff; box-shadow: 0 28px 40px rgba(0,0,0,0.28); transition: transform 0.65s cubic-bezier(0.23,1,0.32,1); transform: rotate(-2deg); }
+    .stage .win::before { content:''; position:absolute; left:0; right:0; top:0; height:16px; background:#ECECEA; z-index:1; }
+    .stage .win img { position: absolute !important; inset: 16px 0 0 0 !important; width: 100% !important; height: calc(100% - 16px) !important; object-fit: cover; border-radius: 0 !important; transform: none !important; }
+    .stage .ph.m { left: 62%; top: 12%; width: 24%; aspect-ratio: 390/844; border-radius: 9% / 4.2%; background:#0b0b0c; padding: 2.4%; box-shadow: inset 0 0 0 1.5px #3a3a3d; transform: rotate(4deg); }
+    .stage .ph.m img { height: 100% !important; object-fit: cover; object-position: top; border-radius: 7% / 3.4% !important; }
+    .card.revealed:hover .stage .win { transform: translateY(-12px) rotate(-3deg); }
+    .card.revealed:hover .stage .ph.m { transform: translateY(-18px) rotate(5deg); }
+    /* Planera: two app windows, light and dark */
+    .stage.pl .win { width: 40%; }
+    .stage.pl .win.a { left: 30%; top: 9%; transform: rotate(-2deg); z-index: 1; }
+    .stage.pl .win.b { left: 55%; top: 22%; transform: rotate(2deg); z-index: 2; }
+    @media (max-width: 1024px) {
+      /* full-bleed + full-width card: its children are absolutely positioned, so it needs a real height */
+      .card.full.c-fw { height: 440px; }
+      .stage.pl .win { width: 62%; }
+      .stage.pl .win.a { left: 4%; top: 7%; }
+      .stage.pl .win.b { left: 34%; top: 20%; }
+    }
+    .stage.pl .win.b::before { background: #2a2f38; }
+    .card.revealed:hover .stage.pl .win.a { transform: translateY(-12px) rotate(-3deg); }
+    .card.revealed:hover .stage.pl .win.b { transform: translateY(-18px) rotate(3deg); }
+    .stage .hand { position: absolute; width: 46%; filter: drop-shadow(0 22px 28px rgba(0,0,0,0.26)); transition: transform 0.65s cubic-bezier(0.23,1,0.32,1); }
+    /* the wrists are cut off in the source images, so they dissolve into the stage instead of ending in a hard line */
+    .stage .hand img { position: static !important; width: 100% !important; height: auto !important; border-radius: 0 !important; transform: none !important; display:block; -webkit-mask-image: linear-gradient(#000 62%, transparent 96%); mask-image: linear-gradient(#000 62%, transparent 96%); }
+    .stage .hand.a { left: -4%; top: 15%; z-index: 1; }
+    .stage .hand.b { left: 27%; top: 4%; z-index: 3; }
+    .stage .hand.c { left: 58%; top: 15%; z-index: 2; }
+    .card.revealed:hover .stage .hand { transform: translateY(-12px); }
+    @media (max-width: 700px) { .stage .hand { width: 54%; } .stage .hand.a { left: -8%; } .stage .hand.b { left: 28%; } .stage .hand.c { display:none; } }
+
+    /* Desktop bento: rows split 7/5, 5/7 and 4/8, each row its own height */
+    @media (min-width: 1025px) {
+      .card.r1 { height: 560px; }
+      .card.r2 { height: 620px; }
+      .card.r3 { height: 500px; }
+      .card.w4 { grid-column: span 4; }
+      .card.w5 { grid-column: span 5; }
+      .card.w7 { grid-column: span 7; }
+      .card.w8 { grid-column: span 8; }
+      .w7 .stage .ph { max-width: 230px; }
+      .w8 .card-img.stage { z-index: 0; }  /* keeps the windows under the shade and text */
+      .w8 .stage.pl .win { width: 52%; }
+      .w8 .stage.pl .win.a { left: 8%; top: 7%; }
+      .w8 .stage.pl .win.b { left: 40%; top: 17%; }
+    }
+
     .card-body {
       flex: 1;
       background: var(--white);
@@ -811,14 +1074,16 @@
     .card.full .card-body {
       position: absolute;
       bottom: 0; left: 0; right: 0;
-      background: linear-gradient(to top,
-        rgba(0,0,0,0.85) 0%,
-        rgba(0,0,0,0.55) 45%,
-        transparent 100%);
+      background: none;
+      z-index: 1;
       padding: 28px 28px 32px;
       gap: 10px;
     }
 
+    .card.full::after {
+      content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+      background: linear-gradient(to top, rgba(8,8,12,0.88) 0%, rgba(8,8,12,0.6) 32%, rgba(8,8,12,0.15) 62%, transparent 80%);
+    }
     .card.full .tag {
       background: rgba(255,255,255,0.15);
       color: rgba(255,255,255,0.8);
@@ -972,12 +1237,30 @@
       box-sizing: border-box;
     }
 
+
+    /* Card deck: same footprint as the old portrait box. */
+    .beyond-deck { position: relative; width: 100%; aspect-ratio: 3 / 4; cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
+    .beyond-deck:focus-visible { outline: 2px solid rgba(13,13,13,0.5); outline-offset: 6px; border-radius: 6px; }
+    .deck-card {
+      position: absolute; inset: 0; border-radius: 4px; background: var(--bg);
+      display: flex; align-items: flex-end; padding: 28px; box-sizing: border-box; overflow: hidden;
+      box-shadow: 0 1px 0 rgba(0,0,0,0.05), 0 12px 28px rgba(0,0,0,0.12);
+      transform-origin: 50% 85%;
+      transform: translate(calc(min(var(--i), 3) * 12px), calc(min(var(--i), 3) * -10px))
+                 rotate(calc(var(--r) * clamp(0, var(--i), 1))) scale(calc(1 - min(var(--i), 3) * 0.03));
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .deck-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+    .deck-card.is-leaving { transform: translate(62%, -4%) rotate(8deg) !important; transition: transform 0.3s cubic-bezier(0.3, 0, 0.5, 1); }
+    @media (prefers-reduced-motion: reduce) { .deck-card, .deck-card.is-leaving { transition: none; } }
+
     .beyond-portrait-label {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.12em;
+      font-size: 14px;
+      font-weight: 400;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: rgba(13,13,13,0.35);
+      color: rgba(13,13,13,0.38);
     }
 
     .beyond-content {
@@ -985,20 +1268,21 @@
     }
 
     .beyond-heading {
-      font-family: var(--font-display);
-      font-size: clamp(40px, 4.8vw, 68px);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.05;
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: clamp(36px, 4.5vw, 64px);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.12;
       color: #0D0D0D;
       margin-bottom: 48px;
     }
 
     .beyond-body p {
       font-family: var(--font-body);
-      font-size: clamp(17px, 1.5vw, 20px);
-      line-height: 1.72;
-      color: rgba(13,13,13,0.58);
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.65;
+      color: rgba(13,13,13,0.55);
       margin-bottom: 28px;
       max-width: 58ch;
     }
@@ -1010,94 +1294,34 @@
       padding: 160px 56px 120px;
       max-width: calc(var(--max-w) + 112px);
       margin: 0 auto;
-      text-align: center;
       border-top: 1px solid rgba(13,13,13,0.08);
     }
 
-    .contact-eyebrow {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--orange);
-      margin-bottom: 32px;
-    }
-
     .contact-heading {
-      font-family: var(--font-display);
-      font-size: clamp(36px, 4.5vw, 62px);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.08;
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: clamp(48px, 7vw, 100px);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
       color: #0D0D0D;
-      margin-bottom: 28px;
-      max-width: 18ch;
-      margin-left: auto;
-      margin-right: auto;
+      margin-bottom: 72px;
     }
 
-    .contact-sub {
-      font-size: clamp(16px, 1.4vw, 18px);
-      line-height: 1.7;
-      color: rgba(13,13,13,0.52);
-      max-width: 48ch;
-      margin: 0 auto 56px;
+    .cx-list { list-style: none; border-top: 1px solid rgba(13,13,13,0.1); }
+    .cx-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+      padding: 28px 0; border-bottom: 1px solid rgba(13,13,13,0.1);
     }
-
-    .contact-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background: #0D0D0D;
-      color: #fff;
-      font-family: var(--font-body);
-      font-size: 15px;
-      font-weight: 600;
-      letter-spacing: 0.01em;
-      padding: 18px 40px;
-      border-radius: 100px;
-      text-decoration: none;
-      transition: background 0.2s ease, transform 0.15s ease;
-      margin-bottom: 56px;
+    .cx-label { font-size: 20px; font-weight: 400; letter-spacing: -0.01em; color: rgba(13,13,13,0.45); }
+    .cx-value {
+      display: inline-flex; align-items: center; gap: 12px;
+      font-size: 20px; font-weight: 400; letter-spacing: -0.01em; color: #0D0D0D; text-decoration: none;
+      background: none; border: 0; padding: 0; font-family: inherit; cursor: pointer;
     }
-
-    .contact-cta:hover {
-      background: var(--orange);
-      transform: translateY(-2px);
-    }
-
-    .contact-cta:active { transform: translateY(0); }
-
-    .contact-links {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 32px;
-      flex-wrap: wrap;
-    }
-
-    .contact-link {
-      font-size: 13px;
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      color: rgba(13,13,13,0.45);
-      text-decoration: none;
-      transition: color 0.2s ease;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .contact-link:hover { color: #0D0D0D; }
-
-    .contact-link svg {
-      width: 14px;
-      height: 14px;
-      opacity: 0.6;
-      transition: opacity 0.2s ease;
-    }
-
-    .contact-link:hover svg { opacity: 1; }
+    .cx-value svg { width: 18px; height: 18px; flex-shrink: 0; opacity: 0.7; transition: opacity 0.2s ease, transform 0.2s ease; }
+    .cx-value:hover svg { opacity: 1; }
+    a.cx-value:hover svg { transform: translate(2px, -2px); }
+    .cx-value:focus-visible { outline: 2px solid #0D0D0D; outline-offset: 4px; border-radius: 2px; }
 
     /* ─── FOOTER ─────────────────────────────────────── */
     .site-footer {
@@ -1108,18 +1332,68 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 24px;
     }
 
-    .footer-copy {
-      font-size: 12px;
-      color: rgba(13,13,13,0.35);
-      letter-spacing: 0.02em;
+    .footer-copy, .footer-note {
+      font-size: 14px;
+      color: rgba(13,13,13,0.45);
+      letter-spacing: 0.01em;
     }
 
-    .footer-note {
-      font-size: 12px;
-      color: rgba(13,13,13,0.28);
-      letter-spacing: 0.02em;
+    .footer-note a {
+      color: inherit; text-decoration: underline; text-decoration-color: rgba(13,13,13,0.3); text-underline-offset: 3px;
+      transition: color 0.2s ease, text-decoration-color 0.2s ease;
+    }
+    .footer-note a:hover { color: #0D0D0D; text-decoration-color: #0D0D0D; }
+
+    /* ─── SCROLL HIGHLIGHT TEXT ─────────────────────── */
+    .highlight-zone {
+      background: #FAFAF8;
+      padding: 128px 0;
+    }
+
+    .highlight-zone .highlight-inner {
+      max-width: calc(var(--max-w) + 112px);
+      margin: 0 auto;
+      padding: 0 56px;
+    }
+
+    .highlight-inner {
+      max-width: 1100px;
+      width: 100%;
+    }
+
+    .highlight-eyebrow {
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(13,13,13,0.38);
+      margin-bottom: 36px;
+      display: block;
+    }
+
+    .highlight-text {
+      font-family: var(--font-display);
+      font-size: clamp(24px, 2.6vw, 38px);
+      font-weight: 400;
+      line-height: 1.4;
+      letter-spacing: -0.015em;
+      max-width: 46ch;
+    }
+
+    .highlight-text .hw {
+      color: rgba(13,13,13,0.15);
+      transition: color 0.3s ease;
+    }
+
+    .highlight-text .hw.lit {
+      color: #0D0D0D;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .highlight-text .hw { color: #0D0D0D; }
     }
 
     /* ─── REVEAL ANIMATION ───────────────────────────── */
@@ -1146,10 +1420,113 @@
         padding: 100px 24px;
       }
       .beyond-portrait-wrap { position: static; }
-      .beyond-portrait, .beyond-portrait-placeholder { aspect-ratio: 4/3; }
+      .beyond-portrait, .beyond-portrait-placeholder, .beyond-deck { aspect-ratio: 4/3; }
       .contact { padding: 100px 24px 80px; }
+      .contact-heading { margin-bottom: 48px; }
+      .cx-row { padding: 22px 0; }
+      .cx-label, .cx-value { font-size: 17px; }
       .site-footer { padding: 28px 24px; flex-direction: column; gap: 12px; text-align: center; }
     }
+    /* ── SERVICES / HOVER REVEAL ───────────────────────────────────── */
+    .svc-section {
+      background: #fff;
+      padding: 120px 0 60px;
+    }
+
+    .svc-inner {
+      max-width: calc(var(--max-w) + 112px);
+      margin: 0 auto;
+      padding: 0 56px;
+    }
+
+    .svc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .svc-row {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      align-items: center;
+      column-gap: 24px;
+      padding: 28px 0;
+      border-bottom: none;
+      cursor: default;
+      transition: opacity 0.2s ease;
+    }
+
+    /* A row with a link: the whole row is clickable via a stretched anchor. */
+    .svc-row.has-link { position: relative; cursor: pointer; }
+    .svc-link { text-decoration: none; }
+    .svc-link::after { content: ""; position: absolute; inset: 0; }
+    .svc-link:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; }
+
+    .svc-list:has(.svc-row:hover) .svc-row:not(:hover) {
+      opacity: 0.35;
+    }
+
+    .svc-heading {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 500;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      flex-shrink: 0;
+    }
+
+    .svc-sub {
+      font-family: var(--font-body);
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.65;
+      color: rgba(13,13,13,0.55);
+      text-align: left;
+    }
+
+    /* Floating image overlay */
+    .svc-float {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 400px;
+      pointer-events: none;
+      z-index: 9000;
+      opacity: 0;
+      transform: scale(0.92);
+      transition: opacity 0.25s ease-out, transform 0.25s ease-out;
+      will-change: transform, opacity;
+    }
+
+    .svc-float.is-visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .svc-float.is-hiding {
+      opacity: 0;
+      transform: scale(0.92);
+      transition: opacity 0.2s ease-in, transform 0.2s ease-in;
+    }
+
+    .svc-float-img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 8 / 5;
+      object-fit: cover;
+      border-radius: 8px;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.2);
+    }
+
+    /* Suppress on touch/mobile */
+    @media (max-width: 767px) {
+      .svc-float { display: none; }
+      .svc-row { grid-template-columns: 1fr; align-items: flex-start; row-gap: 6px; }
+      .svc-sub { text-align: left; }
+      .svc-list:has(.svc-row:hover) .svc-row:not(:hover) { opacity: 1; }
+    }
+
   </style>
 </head>
 <body>
@@ -1165,7 +1542,7 @@
 
     <!-- Header bar -->
     <header class="staggered-menu-header">
-      <a href="#" class="sm-logo" aria-label="AJ home">
+      <a href="#" class="sm-logo" aria-label="AJ home" style="visibility:hidden">
         <span class="sm-wordmark">AJ</span>
       </a>
       <button class="sm-toggle" id="smToggle" aria-label="Open menu" aria-expanded="false" aria-controls="smPanel" type="button">
@@ -1184,7 +1561,7 @@
     <!-- Slide-in panel -->
     <aside id="smPanel" class="staggered-menu-panel" aria-hidden="true" aria-label="Site navigation">
       <div class="sm-panel-inner">
-        <ul class="sm-panel-list" role="list" data-numbering="true">
+        <ul class="sm-panel-list" role="list">
           <li class="sm-panel-itemWrap">
             <a class="sm-panel-item" href="#works" data-index="1">
               <span class="sm-panel-itemLabel">Work</span>
@@ -1208,18 +1585,20 @@
         </ul>
 
         <div class="sm-socials" aria-label="Social links">
-          <h3 class="sm-socials-title">Connect</h3>
-          <ul class="sm-socials-list" role="list">
-            <li class="sm-socials-item">
-              <a href="mailto:amit.jsl1611@gmail.com" class="sm-socials-link">Email</a>
-            </li>
-            <li class="sm-socials-item">
-              <a href="https://linkedin.com/in/amitjaiswal" target="_blank" rel="noopener" class="sm-socials-link">LinkedIn</a>
-            </li>
-            <li class="sm-socials-item">
-              <a href="#" class="sm-socials-link">Resume</a>
-            </li>
-          </ul>
+          <div class="sm-socials-row">
+            <h3 class="sm-socials-title">Connect</h3>
+            <ul class="sm-socials-list" role="list">
+              <li class="sm-socials-item">
+                <a href="mailto:amit.jsl1611@gmail.com" class="sm-socials-link">Email</a>
+              </li>
+              <li class="sm-socials-item">
+                <a href="https://www.linkedin.com/in/amit-jaiswal-67198a41/" target="_blank" rel="noopener" class="sm-socials-link">LinkedIn</a>
+              </li>
+              <li class="sm-socials-item">
+                <a href="Amit_Jaiswal_Resume.pdf" download class="sm-socials-link">Resume</a>
+              </li>
+            </ul>
+          </div>
         </div>
       </div>
     </aside>
@@ -1230,16 +1609,16 @@
 
     <!-- HERO -->
     <section class="hero" aria-label="Introduction">
-      <div class="hero-inner">
+      <div class="hero-block">
         <h1 class="hero-headline">
           <span class="line">Turning <span class="word-carousel" id="wordCarousel" aria-live="polite"><span class="word-track" id="wordTrack"><span>complexity</span><span>ambiguity</span><span>friction</span><span>uncertainty</span></span></span></span>
           <span class="line">into business clarity.</span>
         </h1>
-      </div>
 
-      <!-- Coins cluster — overlaps bottom of H1 -->
+      <!-- Coins cluster — layered over H1 -->
       <div class="hero-coins" aria-hidden="true">
-        <svg viewBox="0 0 700 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <img src="Image Assets/Coin.png" alt="">
+        <svg viewBox="0 0 700 520" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:none">
           <defs>
             <radialGradient id="cg1" cx="40%" cy="35%" r="65%">
               <stop offset="0%" stop-color="#ffffff"/>
@@ -1317,6 +1696,7 @@
           </g>
         </svg>
       </div>
+      </div><!-- /.hero-block -->
 
       <!-- MARQUEE -->
       <div class="marquee-wrap" aria-hidden="true">
@@ -1327,6 +1707,8 @@
             <span class="marquee-item"><img src="Logos/HD.png" alt="Harley-Davidson"></span>
             <span class="marquee-sep">&middot;</span>
             <span class="marquee-item"><img src="Logos/TU.png" alt="TransUnion CIBIL"></span>
+            <span class="marquee-sep">&middot;</span>
+            <span class="marquee-item"><img src="Logos/HDFC.svg" alt="HDFC Bank"></span>
             <span class="marquee-sep">&middot;</span>
             <span class="marquee-item"><img src="Logos/tata.png" alt="TATA Trusts"></span>
             <span class="marquee-sep">&middot;</span>
@@ -1345,6 +1727,8 @@
             <span class="marquee-item"><img src="Logos/HD.png" alt="Harley-Davidson"></span>
             <span class="marquee-sep">&middot;</span>
             <span class="marquee-item"><img src="Logos/TU.png" alt="TransUnion CIBIL"></span>
+            <span class="marquee-sep">&middot;</span>
+            <span class="marquee-item"><img src="Logos/HDFC.svg" alt="HDFC Bank"></span>
             <span class="marquee-sep">&middot;</span>
             <span class="marquee-item"><img src="Logos/tata.png" alt="TATA Trusts"></span>
             <span class="marquee-sep">&middot;</span>
@@ -1361,131 +1745,197 @@
       </div>
     </section>
 
+    <!-- SCROLL HIGHLIGHT TEXT -->
+    <div class="highlight-zone" id="highlightZone">
+      <div class="highlight-inner">
+        <span class="highlight-eyebrow">What I do</span>
+        <p class="highlight-text" id="highlightText"><span class="hw">Product</span> <span class="hw">thinking,</span> <span class="hw">experience</span> <span class="hw">design,</span> <span class="hw">scalable</span> <span class="hw">systems,</span> <span class="hw">and</span> <span class="hw">the</span> <span class="hw">leadership</span> <span class="hw">that</span> <span class="hw">brings</span> <span class="hw">them</span> <span class="hw">together.</span> <span class="hw">I</span> <span class="hw">work</span> <span class="hw">beyond</span> <span class="hw">the</span> <span class="hw">interface</span> <span class="hw">—</span> <span class="hw">questioning</span> <span class="hw">assumptions,</span> <span class="hw">connecting</span> <span class="hw">dots</span> <span class="hw">across</span> <span class="hw">teams,</span> <span class="hw">and</span> <span class="hw">turning</span> <span class="hw">complex</span> <span class="hw">challenges</span> <span class="hw">into</span> <span class="hw">meaningful</span> <span class="hw">product</span> <span class="hw">outcomes.</span></p>
+      </div>
+    </div>
+
     <!-- SELECTED WORKS -->
     <section class="works" id="works" aria-label="Selected Work">
-      <div class="section-header">
-        <p class="section-eyebrow">Selected Work</p>
+      <div class="works-inner">
+      <div class="works-header">
+        <p class="section-eyebrow" style="margin-bottom:16px">Selected Works</p>
         <h2 class="section-title">Strategy and craft,<br>applied at scale.</h2>
       </div>
-
       <div class="bento" role="list">
 
-        <!-- TransUnion CIBIL — large, full bleed -->
-        <a href="./TransUnion CIBIL/" class="card c-xl full" role="listitem">
-          <div class="card-img">
-            <img src="https://picsum.photos/seed/cibil-fintech/900/600" alt="" loading="lazy">
+        <a href="./TransUnion CIBIL/" class="card full c-xl r1" role="listitem">
+          <div class="card-img stage">
+            <div class="ph a"><img src="CIBIL/sc2-cut.png" alt="CIBIL score simulator screen" loading="lazy"></div>
+            <div class="ph b"><img src="CIBIL/sc3-cut.png" alt="CIBIL credit education screen" loading="lazy"></div>
+            <div class="ph c"><img src="CIBIL/sc1-cut.png" alt="CIBIL subscription plans screen" loading="lazy"></div>
           </div>
           <div class="card-body">
             <div class="card-tags">
               <span class="tag">Fintech</span>
-              <span class="tag">Enterprise</span>
-              <span class="tag">Product Strategy</span>
+              <span class="tag">Web &amp; Mobile</span>
             </div>
             <h3 class="card-title">TransUnion CIBIL</h3>
-            <p class="card-desc">Redesigning credit intelligence for 1.3 billion Indians, turning data complexity into financial clarity.</p>
-            <span class="card-cta">View Case Study &rarr;</span>
+            <p class="card-desc">Making credit reports, scores, disputes and payments make sense for 50M+ Indians.</p>
+            <span class="card-cta">Read case study →</span>
           </div>
         </a>
 
-        <!-- Volkswagen — medium, inset -->
-        <a href="./Volkswagen/" class="card c-lg" role="listitem">
-          <div class="card-img">
-            <img src="https://picsum.photos/seed/vw-automotive/700/600" alt="" loading="lazy">
+        <a href="./Kubix/" class="card full c-lg r1" role="listitem">
+          <div class="card-img stage">
+            <div class="ph a"><img src="Kubix/as1-cut.png" alt="Kubix career discovery game screen" loading="lazy"></div>
+            <div class="ph b"><img src="Kubix/c2-cut.png" alt="Kubix careers screen" loading="lazy"></div>
+            <div class="ph c"><img src="Kubix/mentor1-cut.png" alt="Kubix mentors screen" loading="lazy"></div>
+          </div>
+          <div class="card-body">
+            <div class="card-tags">
+              <span class="tag">Edtech</span>
+              <span class="tag">Web &amp; Mobile</span>
+            </div>
+            <h3 class="card-title">Kubix</h3>
+            <p class="card-desc">Helping students in Standards 9–12 find their path with industry mentors.</p>
+            <span class="card-cta">Read case study →</span>
+          </div>
+        </a>
+
+        <a href="./HDFC/" class="card full c-md r2 w5" role="listitem">
+          <div class="card-img stage vw">
+            <div class="ph frame a"><img src="HDFC/s2-dash.jpg" alt="Loan approval stage with an open query" loading="lazy"></div>
+            <div class="ph frame b"><img src="HDFC/a-home.jpg" alt="Relationship manager's home loan pipeline" loading="lazy"></div>
+            <div class="ph frame c"><img src="HDFC/b-pick.jpg" alt="Choosing products to offer the customer" loading="lazy"></div>
+          </div>
+          <div class="card-body">
+            <div class="card-tags">
+              <span class="tag">Fintech</span>
+              <span class="tag">Banking</span>
+            </div>
+            <h3 class="card-title">HDFC</h3>
+            <p class="card-desc">Designing a clearer, simpler banking experience for millions of customers.</p>
+            <span class="card-cta">Read case study →</span>
+          </div>
+        </a>
+
+        <a href="./Volkswagen/" class="card full c-md r2 w7" role="listitem">
+          <div class="card-img stage vw">
+            <div class="ph frame a"><img src="Volkswagen/screen-app.jpg" alt="Concept for a redesigned Škoda app" loading="lazy"></div>
+            <div class="ph frame b"><img src="Volkswagen/screen-gpt.jpg" alt="Concept for an AI assistant" loading="lazy"></div>
+            <div class="ph frame c"><img src="Volkswagen/screen-com.jpg" alt="Concept for a women's community" loading="lazy"></div>
           </div>
           <div class="card-body">
             <div class="card-tags">
               <span class="tag">Automotive</span>
-              <span class="tag">Design System</span>
+              <span class="tag">Design Research</span>
             </div>
             <h3 class="card-title">Volkswagen</h3>
-            <p class="card-desc">A scalable design system for one of the world's most recognised automotive brands.</p>
-            <span class="card-cta">View Case Study &rarr;</span>
+            <p class="card-desc">100 interviews across six Indian cities on how women shape car buying and ownership.</p>
+            <span class="card-cta">Read case study →</span>
           </div>
         </a>
 
-        <!-- Harley-Davidson — medium, full bleed -->
-        <a href="./Harley Davidson/" class="card c-md full" role="listitem">
-          <div class="card-img">
-            <img src="https://picsum.photos/seed/harley-davidson/600/500" alt="" loading="lazy">
+        <a href="./Harley Davidson/" class="card full c-md r3 w4" role="listitem">
+          <div class="card-img stage">
+            <div class="ph frame a"><img src="Harley%20Davidson/home.jpg" alt="Harley-Davidson community home screen" loading="lazy"></div>
+            <div class="ph frame b"><img src="Harley%20Davidson/ridepage.jpg" alt="Ride details screen" loading="lazy"></div>
+            <div class="ph frame c"><img src="Harley%20Davidson/hog_detail.jpg" alt="Owners group screen" loading="lazy"></div>
           </div>
           <div class="card-body">
             <div class="card-tags">
-              <span class="tag">Consumer</span>
-              <span class="tag">Brand</span>
+              <span class="tag">Automotive</span>
+              <span class="tag">Mobile App</span>
             </div>
             <h3 class="card-title">Harley-Davidson</h3>
-            <p class="card-desc">Bridging an iconic brand's legacy with a modern digital experience.</p>
-            <span class="card-cta">View &rarr;</span>
+            <p class="card-desc">One app for Harley-Davidson riders to plan rides, ride safely together and join the community.</p>
+            <span class="card-cta">Read case study →</span>
           </div>
         </a>
 
-        <!-- TATA Trusts — medium, inset -->
-        <a href="./TATA Trusts/" class="card c-md" role="listitem">
-          <div class="card-img">
-            <img src="https://picsum.photos/seed/tata-social/600/500" alt="" loading="lazy">
+        <a href="./Planera/" class="card full c-fw r3 w8" role="listitem">
+          <div class="card-img stage pl">
+            <div class="win a"><img src="Planera/dp-screen.jpg" alt="Planera Gantt view with the lookahead panel" loading="lazy"></div>
+            <div class="win b"><img src="Planera/dm-gantt-new.jpg" alt="Planera Gantt view in the proposed dark mode" loading="lazy"></div>
           </div>
           <div class="card-body">
             <div class="card-tags">
-              <span class="tag">Social Impact</span>
-              <span class="tag">Nonprofit</span>
-            </div>
-            <h3 class="card-title">TATA Trusts</h3>
-            <p class="card-desc">Design leadership in service of social impact at national scale.</p>
-            <span class="card-cta">View &rarr;</span>
-          </div>
-        </a>
-
-        <!-- Vaidya AI — medium, full bleed -->
-        <a href="./Vaidya AI/" class="card c-md full" role="listitem">
-          <div class="card-img">
-            <img src="https://picsum.photos/seed/vaidya-health/600/500" alt="" loading="lazy">
-          </div>
-          <div class="card-body">
-            <div class="card-tags">
-              <span class="tag">Healthcare AI</span>
-              <span class="tag">0 to 1</span>
-            </div>
-            <h3 class="card-title">Vaidya AI</h3>
-            <p class="card-desc">Designing clinical AI at the frontier of healthcare in India.</p>
-            <span class="card-cta">View &rarr;</span>
-          </div>
-        </a>
-
-        <!-- Kubix — half, inset -->
-        <a href="./Kubix/" class="card c-2t" role="listitem">
-          <div class="card-img">
-            <img src="https://picsum.photos/seed/kubix-startup/700/500" alt="" loading="lazy">
-          </div>
-          <div class="card-body">
-            <div class="card-tags">
-              <span class="tag">Startup</span>
-              <span class="tag">Product Design</span>
-            </div>
-            <h3 class="card-title">Kubix</h3>
-            <p class="card-desc">Early-stage product strategy and design from the ground up.</p>
-            <span class="card-cta">View &rarr;</span>
-          </div>
-        </a>
-
-        <!-- Planera — half, full bleed -->
-        <a href="./Planera/" class="card c-md full" role="listitem">
-          <div class="card-img">
-            <img src="https://picsum.photos/seed/planera-saas/700/500" alt="" loading="lazy">
-          </div>
-          <div class="card-body">
-            <div class="card-tags">
-              <span class="tag">SaaS</span>
-              <span class="tag">0 to 1</span>
+              <span class="tag">Construction Tech</span>
+              <span class="tag">Design System</span>
             </div>
             <h3 class="card-title">Planera</h3>
-            <p class="card-desc">Building a planning product from first principles to launch.</p>
-            <span class="card-cta">View &rarr;</span>
+            <p class="card-desc">Sharper date pickers, filters and dark mode for people who schedule construction all day.</p>
+            <span class="card-cta">Read case study →</span>
           </div>
         </a>
 
+        <a href="./Miros/" class="card full c-lg" role="listitem" hidden aria-hidden="true" tabindex="-1" style="display:none">
+          <div class="card-img stage">
+            <div class="win"><img src="Miros/cmp-rooms-new.jpg" alt="Miros rooms listing on desktop" loading="lazy"></div>
+            <div class="ph m"><img src="Miros/cmp-mob-new.jpg" alt="Miros home on mobile" loading="lazy"></div>
+          </div>
+          <div class="card-body">
+            <div class="card-tags">
+              <span class="tag">Hospitality</span>
+              <span class="tag">Website &amp; Design System</span>
+            </div>
+            <h3 class="card-title">Miros</h3>
+            <p class="card-desc">A website and design system for MIROS Hotels, from brief to clickable prototype in two weeks.</p>
+            <span class="card-cta">Read case study →</span>
+          </div>
+        </a>
 
+      </div><!-- /.works-inner -->
+    </section>
+
+    <!-- ── THE PROFESSOR'S AI LAB ─────────────────────────────────── -->
+    <section class="svc-section" id="lab" aria-label="The Professor's AI Lab">
+      <div class="svc-inner">
+
+        <div class="section-header">
+          <p class="section-eyebrow">My Experiments</p>
+          <h2 class="section-title">The Professor's AI Lab</h2>
+        </div>
+
+        <ul class="svc-list" role="list">
+
+          <li class="svc-row has-link"
+              data-svc-img="Image%20Assets/preview-design-day.jpg"
+              data-svc-alt="Design Day Website">
+            <a class="svc-heading svc-link" href="https://amitjsl1611-maker.github.io/designday-archive/" target="_blank" rel="noopener">Design Day Website</a>
+            <span class="svc-sub">An archive of five years of DesignDay meetups across Mumbai, Bengaluru and Delhi.</span>
+          </li>
+
+          <li class="svc-row has-link"
+              data-svc-img="Image%20Assets/preview-nabh-drishti.jpg"
+              data-svc-alt="Nabh Drishti">
+            <a class="svc-heading svc-link" href="https://amitjsl1611-maker.github.io/nabh-drishti/" target="_blank" rel="noopener">Nabh Drishti</a>
+            <span class="svc-sub">A consumer-friendly pitch site that makes micro gas turbine technology easy to understand.</span>
+          </li>
+
+          <li class="svc-row"
+              data-svc-img="https://picsum.photos/seed/hiring/600/400"
+              data-svc-alt="Hiring Intelligence Tool">
+            <span class="svc-heading">Hiring Intelligence Tool</span>
+            <span class="svc-sub">Scrapes candidates from job listing sites and ranks them for hiring teams.</span>
+          </li>
+
+          <li class="svc-row has-link"
+              data-svc-img="Image%20Assets/preview-ia-generative-tool.jpg"
+              data-svc-alt="IA Generative Tool">
+            <a class="svc-heading svc-link" href="https://nb-iamap.netlify.app/" target="_blank" rel="noopener">IA Generative Tool</a>
+            <span class="svc-sub">Generates improved information architecture.</span>
+          </li>
+
+          <li class="svc-row has-link"
+              data-svc-img="Image%20Assets/preview-rassin.jpg"
+              data-svc-alt="RASSIN">
+            <a class="svc-heading svc-link" href="https://amitjsl1611-maker.github.io/rassin/" target="_blank" rel="noopener">RASSIN</a>
+            <span class="svc-sub">Arabic luxury beauty ecommerce website.</span>
+          </li>
+
+        </ul>
       </div>
     </section>
+
+    <!-- Floating image — shared hover overlay -->
+    <div class="svc-float" aria-hidden="true">
+      <img class="svc-float-img" src="" alt="">
+    </div>
 
     <!-- HOW I WORK -->
     <div class="approach-scroll-zone" id="process">
@@ -1493,13 +1943,13 @@
       <div class="section-header">
         <p class="section-eyebrow">How I Work</p>
         <h2 class="section-title">Not a process.<br>A way of thinking.</h2>
-        <p class="section-desc">Three principles that shape how I turn ambiguity into outcomes people can feel and businesses can measure.</p>
+        <p class="section-desc">I bring clarity to complex problems, connect user needs with business goals, and turn them into products that can grow.</p>
       </div>
 
       <div class="approach-wave-wrap">
 
         <!-- Wave SVG -->
-        <svg class="approach-wave-svg" viewBox="0 0 1200 420" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <svg class="approach-wave-svg" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid meet" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <defs>
             <linearGradient id="line-grad" x1="0" y1="0" x2="1280" y2="0" gradientUnits="userSpaceOnUse">
               <stop offset="0%"   stop-color="#FF3B1F"/>
@@ -1530,8 +1980,8 @@
 
           <!-- Node 1 -->
           <g class="node-group node-group-1">
-            <circle cx="270" cy="308" r="30" fill="#F2F2F2" stroke="none" filter="url(#circle-shadow)"/>
-            <g transform="translate(258, 296)" stroke="#FF5533" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <circle cx="210" cy="308" r="30" fill="#F2F2F2" stroke="none" filter="url(#circle-shadow)"/>
+            <g transform="translate(198, 296)" stroke="#FF5533" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
               <circle cx="12" cy="12" r="10"/>
               <circle cx="12" cy="12" r="6"/>
               <circle cx="12" cy="12" r="2" fill="#FF5533" stroke="none"/>
@@ -1569,19 +2019,19 @@
         <div class="approach-step step-1">
           <span class="approach-ghost" aria-hidden="true">1</span>
           <h3>Frame the Right Problem</h3>
-          <p>Turn scattered insights into a clear product direction that aligns users, businesses, and teams.</p>
+          <p>Turn ambiguity, research, and competing business needs into a clear problem worth solving.</p>
         </div>
 
         <div class="approach-step step-2">
           <span class="approach-ghost" aria-hidden="true">2</span>
-          <h3>Build Systems, Not Screens</h3>
-          <p>Create scalable information architectures, design systems, and reusable patterns that grow with the product.</p>
+          <h3>Design for the Bigger Picture</h3>
+          <p>Think beyond individual screens to the systems, journeys, and structures that make the product work as a whole.</p>
         </div>
 
         <div class="approach-step step-3">
           <span class="approach-ghost" aria-hidden="true">3</span>
-          <h3>Validate &amp; Iterate</h3>
-          <p>Challenge assumptions, measure outcomes, and continuously refine experiences based on real-world feedback.</p>
+          <h3>Validate What Matters</h3>
+          <p>Challenge assumptions, test decisions, and use evidence to improve the experience and the business outcome.</p>
         </div>
 
       </div><!-- /.approach-wave-wrap -->
@@ -1594,17 +2044,24 @@
   <section class="beyond" id="about" aria-label="Beyond the Work">
 
     <div class="beyond-portrait-wrap reveal">
-      <div class="beyond-portrait-placeholder">
-        <span class="beyond-portrait-label">Portrait</span>
+      <!-- Click the stack: the front card goes to the back and the next one comes forward. Swap each placeholder for an <img>. -->
+      <div class="beyond-deck" id="beyondDeck" role="button" tabindex="0" aria-label="Show next photo">
+        <div class="deck-card" style="--r:0deg; --bg:linear-gradient(160deg,#d8d8d8 0%,#c4c4c4 100%)"><img decoding="async" src="Image%20Assets/portrait-web.jpg" alt="Portrait of Amit Jaiswal"></div>
+        <div class="deck-card" style="--r:3.5deg; --bg:linear-gradient(160deg,#cfcfcf 0%,#bababa 100%)"><img decoding="async" src="Image%20Assets/beyond-sketch.jpg" alt="Ink sketch of a tiger emerging from a flooded cave"></div>
+        <div class="deck-card" style="--r:-3deg; --bg:linear-gradient(160deg,#e0e0e0 0%,#cccccc 100%)"><img decoding="async" src="Image%20Assets/beyond-teaching.jpg" alt="Teaching and mentoring at a design exhibition"></div>
+        <div class="deck-card" style="--r:5deg; --bg:linear-gradient(160deg,#c9c9c9 0%,#b4b4b4 100%)"><img decoding="async" src="Image%20Assets/beyond-teaching2.jpg" alt="Group photo with students at Channapatna Crafts Park"></div>
+        <div class="deck-card" style="--r:-4deg; --bg:linear-gradient(160deg,#d4d4d4 0%,#bdbdbd 100%)"><img decoding="async" src="Image%20Assets/beyond-int1.jpg" alt="Interior design: double-height living room with a sculptural wall piece"></div>
+        <div class="deck-card" style="--r:2.5deg; --bg:linear-gradient(160deg,#d4d4d4 0%,#bdbdbd 100%)"><img decoding="async" src="Image%20Assets/beyond-int2.jpg" alt="Interior design: brass-clad bar with pendant lighting"></div>
+        <div class="deck-card" style="--r:-2deg; --bg:linear-gradient(160deg,#d4d4d4 0%,#bdbdbd 100%)"><img decoding="async" src="Image%20Assets/beyond-int3.jpg" alt="Interior design: dining area with a carved wooden wall panel"></div>
       </div>
     </div>
 
     <div class="beyond-content">
       <h2 class="beyond-heading reveal">Beyond<br>the work.</h2>
       <div class="beyond-body">
-        <p class="reveal">The best product decisions rarely begin in Figma. They begin by asking better questions.</p>
-        <p class="reveal">Over the past decade, I've worked across fintech, healthcare, enterprise software, automotive, education and AI — learning that every product has its own language, constraints and people behind it. I enjoy untangling complexity, understanding how businesses work and translating research into products that are intuitive, scalable and commercially meaningful.</p>
-        <p class="reveal">When I'm not designing, I'm usually exploring emerging AI tools, studying exceptional product teams and thinking about how technology can make everyday experiences simpler without losing their human touch.</p>
+        <p class="reveal">I enjoy sketching, designing furniture and objects, and exploring how materials, spaces and everyday details shape our lives. My interests extend to interiors, architecture and film history — anything that offers a fresh way of looking at the world.</p>
+        <p class="reveal">Teaching has been an equally meaningful part of my journey. As an award-winning educator, I’ve taught at Srishti, Pearl Academy Bengaluru and Acharya School of Design, learning as much from students as I hope they’ve learned from me.</p>
+        <p class="reveal">Whether designing a digital experience or a physical object, I’m drawn to making things that feel thoughtful, useful and human.</p>
       </div>
     </div>
 
@@ -1613,38 +2070,29 @@
   <!-- ── SECTION 6: CONTACT ────────────────────────────────────────── -->
   <section class="contact" id="contact" aria-label="Contact">
 
-    <p class="contact-eyebrow reveal">Get in touch</p>
+    <h2 class="contact-heading reveal">Let's connect.</h2>
 
-    <h2 class="contact-heading reveal">Every great product starts with a conversation.</h2>
-
-    <p class="contact-sub reveal">Whether you're building something from scratch, modernising an existing product or exploring new ideas, I'd love to hear what you're working on.</p>
-
-    <a href="mailto:amit.jsl1611@gmail.com" class="contact-cta reveal">
-      Say Hello
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-    </a>
-
-    <div class="contact-links reveal">
-      <a href="mailto:amit.jsl1611@gmail.com" class="contact-link">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
-        Email
-      </a>
-      <a href="https://linkedin.com/in/amitjaiswal" class="contact-link" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-        LinkedIn
-      </a>
-      <a href="#" class="contact-link">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-        Resume
-      </a>
-    </div>
+    <ul class="cx-list reveal">
+      <li class="cx-row">
+        <span class="cx-label">Resume</span>
+        <a class="cx-value" href="Amit_Jaiswal_Resume.pdf" download>Download <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+      </li>
+      <li class="cx-row">
+        <span class="cx-label">Email</span>
+        <button class="cx-value" type="button" data-copy="amit.jsl1611@gmail.com" aria-label="Copy email address">amit.jsl1611@gmail.com <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button>
+      </li>
+      <li class="cx-row">
+        <span class="cx-label">LinkedIn</span>
+        <a class="cx-value" href="https://www.linkedin.com/in/amit-jaiswal-67198a41/" target="_blank" rel="noopener">amit-jaiswal <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+      </li>
+    </ul>
 
   </section>
 
   <!-- ── FOOTER ────────────────────────────────────────────────────── -->
   <footer class="site-footer">
-    <span class="footer-copy">© 2026 Amit Jaiswal</span>
-    <span class="footer-note">Designed and built with curiosity.</span>
+    <span class="footer-copy">© 2026 Amit Jaiswal. All rights reserved.</span>
+    <span class="footer-note">Built with <a href="https://lenis.darkroom.engineering" target="_blank" rel="noopener">Lenis</a>, <a href="https://gsap.com" target="_blank" rel="noopener">GSAP</a>, <a href="https://www.typescriptlang.org" target="_blank" rel="noopener">TypeScript</a> and <a href="https://www.anthropic.com/claude-code" target="_blank" rel="noopener">Claude Code</a>.</span>
   </footer>
 
   <script>
@@ -1894,7 +2342,7 @@
       }
 
       // Node positions in SVG viewBox x-coords
-      const nodeLengths = [270, 600, 940].map(getLengthAtX);
+      const nodeLengths = [210, 600, 940].map(getLengthAtX);
 
       // Init — paths fully hidden
       [mainCurve, shadowCurve].forEach(p => {
@@ -1935,8 +2383,9 @@
           const reached = currentLen >= nodeLen;
           nodeGroups[i].style.opacity   = reached ? '1' : '0';
           nodeGroups[i].style.transform = reached ? 'scale(1)' : 'scale(0.5)';
+          const offset = i === 2 ? '48px' : '24px';
           steps[i].style.opacity        = reached ? '1' : '0';
-          steps[i].style.transform      = reached ? 'translateY(0)' : 'translateY(14px)';
+          steps[i].style.transform      = reached ? `translateX(calc(-50% + ${offset})) translateY(0)` : `translateX(calc(-50% + ${offset})) translateY(14px)`;
         });
       }
 
@@ -1945,11 +2394,35 @@
       }, { passive: true });
 
       // Initial state — hide steps and run once
-      steps.forEach(s => {
+      steps.forEach((s, i) => {
+        const offset = i === 2 ? '48px' : '24px';
         s.style.opacity   = '0';
-        s.style.transform = 'translateY(14px)';
+        s.style.transform = `translateX(calc(-50% + ${offset})) translateY(14px)`;
         s.style.transition= 'opacity 0.5s ease, transform 0.5s ease';
       });
+      update();
+    })();
+
+    // ── Highlight Text — scroll-driven, no extra zone height ─
+    (function initHighlight() {
+      const zone  = document.getElementById('highlightZone');
+      const words = document.querySelectorAll('#highlightText .hw');
+      if (!zone || !words.length) return;
+      let rafId = null;
+      function update() {
+        rafId = null;
+        const rect  = zone.getBoundingClientRect();
+        const vh    = window.innerHeight;
+        // start when section enters at 85% of viewport, finish when section centre hits 30%
+        const start = vh * 0.85;
+        const end   = vh * 0.30;
+        const progress = Math.max(0, Math.min(1, (start - rect.top) / (start - end)));
+        const litCount = Math.round(progress * words.length);
+        words.forEach((w, i) => w.classList.toggle('lit', i < litCount));
+      }
+      window.addEventListener('scroll', () => {
+        if (!rafId) rafId = requestAnimationFrame(update);
+      }, { passive: true });
       update();
     })();
 
@@ -1970,6 +2443,147 @@
       els.forEach(el => io.observe(el));
     })();
 
+    // Lucide icons
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+
+    // ── Ticker: hide on scroll, show on return to hero ──
+    (function initTickerVisibility() {
+      const ticker = document.querySelector('.marquee-wrap');
+      const hero   = document.querySelector('.hero');
+      if (!ticker || !hero) return;
+      let rafId = null;
+      function update() {
+        rafId = null;
+        const heroBottom = hero.getBoundingClientRect().bottom;
+        // hide as soon as hero starts leaving viewport
+        ticker.classList.toggle('ticker-hidden', heroBottom < window.innerHeight * 0.98);
+      }
+      window.addEventListener('scroll', () => {
+        if (!rafId) rafId = requestAnimationFrame(update);
+      }, { passive: true });
+      update();
+    })();
+
+
+  </script>
+
+  <!-- Beyond the work: card deck -->
+  <script>
+    (function() {
+      const deck = document.getElementById('beyondDeck');
+      if (!deck) return;
+      const cards = [...deck.querySelectorAll('.deck-card')];
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let order = cards.map((_, i) => i), busy = false;
+      function render() {
+        order.forEach((ci, k) => { cards[ci].style.setProperty('--i', k); cards[ci].style.zIndex = cards.length - k; });
+      }
+      function next() {
+        if (busy || cards.length < 2) return;
+        busy = true;
+        const top = cards[order[0]];
+        if (reduced) { order.push(order.shift()); render(); busy = false; return; }
+        // 1. front card slides out to the side while the rest step forward together
+        top.classList.add('is-leaving');
+        top.style.zIndex = cards.length + 1;
+        order.slice(1).forEach((ci, k) => { cards[ci].style.setProperty('--i', k); cards[ci].style.zIndex = cards.length - k; });
+        setTimeout(() => {
+          // 2. then it drops behind the stack and settles at the back
+          order.push(order.shift());
+          top.style.setProperty('--i', cards.length - 1);
+          top.style.zIndex = 1;
+          top.classList.remove('is-leaving');
+          busy = false;
+        }, 300);
+      }
+      render();
+      deck.addEventListener('click', next);
+      deck.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); next(); } });
+    })();
+  </script>
+
+  <!-- Contact: copy email -->
+  <script>
+    (function() {
+      document.querySelectorAll('[data-copy]').forEach(btn => {
+        const label = btn.firstChild;
+        btn.addEventListener('click', async () => {
+          try { await navigator.clipboard.writeText(btn.dataset.copy); } catch (e) { return; }
+          const original = label.textContent;
+          label.textContent = 'Copied ';
+          setTimeout(() => { label.textContent = original; }, 1500);
+        });
+      });
+    })();
+  </script>
+
+  <!-- ── Services hover-reveal ─────────────────────────────────────── -->
+  <script>
+    (function initSvcReveal() {
+      const float   = document.querySelector('.svc-float');
+      const floatImg = document.querySelector('.svc-float-img');
+      const rows    = document.querySelectorAll('.svc-row');
+      if (!float || !rows.length) return;
+
+      let mouseX = 0, mouseY = 0;
+      let rafId  = null;
+      let hideTimer = null;
+
+      function setPos() {
+        float.style.translate = `${mouseX + 20}px ${mouseY - 40}px`;
+        rafId = null;
+      }
+
+      document.addEventListener('mousemove', e => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        if (!rafId) rafId = requestAnimationFrame(setPos);
+      });
+
+      rows.forEach(row => {
+        row.addEventListener('mouseenter', () => {
+          clearTimeout(hideTimer);
+          const src = row.dataset.svcImg;
+          const alt = row.dataset.svcAlt || '';
+          if (floatImg.src !== src) {
+            floatImg.src = src;
+            floatImg.alt = alt;
+          }
+          float.classList.remove('is-hiding');
+          float.classList.add('is-visible');
+        });
+
+        row.addEventListener('mouseleave', () => {
+          float.classList.remove('is-visible');
+          float.classList.add('is-hiding');
+          hideTimer = setTimeout(() => {
+            float.classList.remove('is-hiding');
+          }, 220);
+        });
+      });
+    })();
+  </script>
+
+  <!-- Lenis smooth scroll -->
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+  <script>
+    const lenis = new Lenis({
+      duration: 1.2,
+      easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+    });
+    function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+    requestAnimationFrame(raf);
+
+    // Wire anchor links through Lenis
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', e => {
+        const target = document.querySelector(link.getAttribute('href'));
+        if (!target) return;
+        e.preventDefault();
+        lenis.scrollTo(target, { offset: 0 });
+      });
+    });
   </script>
 
 </body>

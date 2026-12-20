@@ -6,14 +6,14 @@
   <title>TransUnion CIBIL — Amit Jaiswal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=IBM+Plex+Serif:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
       --font: 'Hanken Grotesk', sans-serif;
-      --font-display: 'IBM Plex Serif', Georgia, serif;
+      --font-display: 'Newsreader', Georgia, serif;
       --orange: #FF5533;
       --white: #ffffff;
       --text: #0D0D0D;
@@ -21,11 +21,17 @@
       /* Ink for point headers, in OKLCH so lightness steps evenly against body grey. #474747 fallback first. */
       --ink-display: #3a3a38;
       --ink-title: #4f4f4e;
+      --ink-body-strong: #6a6a69;
+      --ink-body: #7b7b7a;
+      --ink-label: #a4a4a3;
     }
     @supports (color: oklch(0.4 0 0)) {
       :root {
         --ink-display: oklch(0.3 0.004 95); /* headlines, hero, big numerals */
         --ink-title: oklch(0.44 0.003 95);   /* point/card titles, strong labels */
+        --ink-body-strong: oklch(0.5 0.003 95);  /* overview / emphasised body */
+        --ink-body: oklch(0.585 0.003 95);        /* body text, leads */
+        --ink-label: oklch(0.72 0.003 95);        /* eyebrows, labels, numbers */
       }
     }
 
@@ -197,7 +203,7 @@
     font-weight: 400;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: rgba(13,13,13,0.38);
+    color: var(--ink-label);
     padding-top: 3px;
   }
 
@@ -205,7 +211,7 @@
     font-size: 16px;
     font-weight: 400;
     line-height: 1.7;
-    color: rgba(13,13,13,0.62);
+    color: var(--ink-body-strong);
     margin-bottom: 14px;
   }
   .ov-body p:last-child { margin-bottom: 0; }
@@ -228,7 +234,7 @@
     font-size: 11px;
     font-weight: 500;
     letter-spacing: 0.08em;
-    color: rgba(13,13,13,0.35);
+    color: var(--ink-label);
     padding-top: 3px;
   }
 
@@ -256,6 +262,26 @@
     align-self: center;
   }
 
+  
+    /* Major headers use Newsreader at 400. */
+    h1.hero-title { text-wrap: balance; }
+    :is(h1,h2,h3).hero-title, :is(h1,h2,h3).cs-headline, :is(h1,h2,h3).chal-headline, :is(h1,h2,h3).heur-headline,
+    :is(h1,h2,h3).heur-comp-headline, :is(h1,h2,h3).learn-headline, :is(h1,h2,h3).next-title, .next-title a {
+      font-family: 'Newsreader', Georgia, serif; font-weight: 400;
+    }
+  </style>
+  <style>
+    /* Chapter dividers, as on the Volkswagen case study */
+    .chapter-mark { display: grid; grid-template-columns: 1fr auto auto 1fr; align-items: baseline; column-gap: 14px; margin-bottom: 72px; }
+    .chapter-mark::before, .chapter-mark::after { content: ""; height: 1px; align-self: center; background: rgba(13,13,13,0.1); transform: scaleX(0); transition: transform 1s cubic-bezier(0.23, 1, 0.32, 1); }
+    .chapter-mark::before { transform-origin: right; margin-right: 26px; }
+    .chapter-mark::after { transform-origin: left; margin-left: 26px; }
+    .chapter-mark.is-visible::before, .chapter-mark.is-visible::after { transform: scaleX(1); }
+    .chapter-num { font-family: 'Newsreader', Georgia, serif; font-size: 36px; line-height: 1; letter-spacing: -0.02em; color: var(--orange); }
+    .chapter-title { font-family: var(--font); font-size: 16px; line-height: 1.2; color: var(--ink-body); }
+    @media (max-width: 700px) { .chapter-mark { margin-bottom: 48px; column-gap: 10px; } .chapter-mark::before { margin-right: 12px; } .chapter-mark::after { margin-left: 12px; } .chapter-num { font-size: 30px; } .chapter-title { font-size: 14px; } .chapter-mark { grid-template-columns: minmax(24px, 1fr) auto minmax(0, auto) minmax(24px, 1fr); } }
+    @media (prefers-reduced-motion: reduce) { .chapter-mark::before, .chapter-mark::after { transition: none; transform: scaleX(1); } }
+    .chapter-title { text-align: center; }
   </style>
 </head>
 <body>
@@ -288,7 +314,7 @@
     <!-- Text content -->
     <div class="hero-content">
       <h1 class="hero-title">
-        Designing the digital experience behind <span class="accent">50M+</span> Indian credit users
+        Making credit make sense for <span class="accent">50M+</span> Indians
       </h1>
       <div class="hero-tags">
         <span class="hero-tag">Fintech</span>
@@ -308,7 +334,7 @@
       <div class="ov-row">
         <span class="overview-block-label">Context</span>
         <div class="ov-body">
-          <p>TransUnion CIBIL is India's leading credit information company, helping millions of consumers understand and manage their credit.</p>
+          <p>TransUnion CIBIL is India's leading credit bureau. Millions of people come here to check their score and make sense of their credit.</p>
         </div>
       </div>
 
@@ -316,22 +342,22 @@
         <span class="overview-block-label">Summary</span>
         <div class="ov-body">
           <p>CIBIL had the trust. The digital experience had the complexity.</p>
-          <p>I led a team of designers to simplify key journeys across web and mobile — from onboarding and credit reports to payments, disputes, and renewals.</p>
+          <p>I led four designers to untangle it, across web and mobile: sign-up, credit reports, payments, disputes and renewals.</p>
         </div>
       </div>
 
       <div class="ov-row">
         <span class="overview-block-label">Deliverables</span>
         <div class="ov-body">
-          <p>End-to-end redesign of the CIBIL web and mobile app, covering onboarding, credit report, score simulator, dispute resolution, payments and account management.</p>
-          <p>A scalable design system with reusable components, tokens and interaction patterns — built to support ongoing product development across platforms.</p>
+          <p>A full redesign of the web and mobile app: sign-up, credit report, score simulator, disputes, payments and account settings.</p>
+          <p>A design system of components, tokens and patterns, so the team can keep building on it after we left.</p>
         </div>
       </div>
 
       <div class="ov-row">
         <span class="overview-block-label">Team</span>
         <div class="ov-body">
-          <p>Led a cross-functional team of four designers alongside product managers, engineering leads and business stakeholders across an 18-month engagement.</p>
+          <p>Four designers, working with product managers, engineering leads and the business team, over 18 months.</p>
         </div>
       </div>
 
@@ -378,7 +404,7 @@
       display: inline-flex;
       align-items: center;
       gap: 12px;
-      color: rgba(13,13,13,0.38);
+      color: var(--ink-label);
       margin-bottom: 16px;
     }
     .cs-label::after {
@@ -399,14 +425,14 @@
     .cs-lead {
       font-size: 16px;
       line-height: 1.65;
-      color: rgba(13,13,13,0.55);
+      color: var(--ink-body);
     }
     .cs-section--dark .cs-lead { color: rgba(255,255,255,0.55); }
 
     .cs-body {
       font-size: 16px;
       line-height: 1.65;
-      color: rgba(13,13,13,0.55);
+      color: var(--ink-body);
     }
 
     /* Reveal on scroll */
@@ -476,7 +502,7 @@
       font-size: 12px;
       font-weight: 400;
       letter-spacing: 0.08em;
-      color: rgba(13,13,13,0.35);
+      color: var(--ink-label);
       flex-shrink: 0;
       width: 20px;
       transition: color 0.3s ease;
@@ -486,7 +512,7 @@
       font-size: 20px;
       font-weight: 400;
       letter-spacing: -0.02em;
-      color: rgba(13,13,13,0.35);
+      color: var(--ink-label);
       transition: font-size 0.4s ease, font-weight 0.3s ease, color 0.3s ease;
       line-height: 1.2;
       flex: 1;
@@ -507,7 +533,7 @@
     .chal-desc-body {
       font-size: 16px;
       line-height: 1.65;
-      color: rgba(13,13,13,0.55);
+      color: var(--ink-body);
     }
 
     /* Merged divider + progress track — lives at the bottom of each tab */
@@ -624,7 +650,7 @@
       align-items: center;
       gap: 7px;
       font-size: 13px;
-      color: rgba(13,13,13,0.55);
+      color: var(--ink-body);
     }
     .heur-dot {
       width: 7px;
@@ -678,7 +704,7 @@
       font-weight: 500;
       letter-spacing: 0.09em;
       text-transform: uppercase;
-      color: rgba(13,13,13,0.38);
+      color: var(--ink-label);
       text-align: left;
       padding: 0 12px 14px 0;
       border-bottom: 1px solid rgba(13,13,13,0.1);
@@ -699,7 +725,7 @@
     .heur-table td {
       padding: 16px 0;
       border-bottom: 1px solid rgba(13,13,13,0.06);
-      color: rgba(13,13,13,0.55);
+      color: var(--ink-body);
       text-align: center;
       vertical-align: top;
     }
@@ -712,7 +738,7 @@
     }
     .heur-table td:nth-child(2) {
       text-align: left;
-      color: rgba(13,13,13,0.55);
+      color: var(--ink-body);
       font-weight: 400;
       padding-right: 32px;
     }
@@ -818,7 +844,7 @@
 
     .cs-scope-chip-text {
       font-size: 13px;
-      color: rgba(13,13,13,0.55);
+      color: var(--ink-body);
       line-height: 1.55;
     }
 
@@ -879,7 +905,7 @@
     }
     .met-cap {
       font-size: 12px;
-      color: rgba(13,13,13,0.38);
+      color: var(--ink-label);
       margin-bottom: 18px;
       line-height: 1.4;
     }
@@ -894,7 +920,7 @@
     .met-body {
       font-size: 16px;
       line-height: 1.65;
-      color: rgba(13,13,13,0.55);
+      color: var(--ink-body);
     }
 
     /* ── 02 TRANSFORMATION ── */
@@ -942,7 +968,7 @@
       text-transform: uppercase;
       margin-bottom: 28px;
     }
-    .ba-col--before .ba-head { color: rgba(13,13,13,0.38); }
+    .ba-col--before .ba-head { color: var(--ink-label); }
     .ba-col--after  .ba-head { color: var(--orange); }
 
     .ba-list {
@@ -954,7 +980,7 @@
 
     .ba-col--before .ba-list li {
       font-size: 16px;
-      color: rgba(13,13,13,0.38);
+      color: var(--ink-label);
       text-decoration: line-through;
       text-decoration-color: rgba(13,13,13,0.18);
     }
@@ -1011,7 +1037,7 @@
     .cp-text {
       font-size: 16px;
       line-height: 1.65;
-      color: rgba(13,13,13,0.55);
+      color: var(--ink-body);
     }
 
     /* Bigger move */
@@ -1055,7 +1081,7 @@
       font-weight: 600;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: rgba(13,13,13,0.35);
+      color: var(--ink-label);
       margin-bottom: 32px;
     }
 
@@ -1150,7 +1176,7 @@
     .iv-text {
       font-size: 16px;
       line-height: 1.65;
-      color: rgba(13,13,13,0.55);
+      color: var(--ink-body);
       max-width: 40ch;
     }
 
@@ -1278,7 +1304,7 @@
 
     .sc-text {
       font-size: 16px;
-      color: rgba(13,13,13,0.55);
+      color: var(--ink-body);
       line-height: 1.65;
       max-width: 38ch;
     }
@@ -1419,7 +1445,7 @@
 
     .oc-text {
       font-size: 16px;
-      color: rgba(13,13,13,0.55);
+      color: var(--ink-body);
       line-height: 1.65;
       margin-top: 4px;
     }
@@ -1439,7 +1465,7 @@
       font-weight: 500;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: rgba(13,13,13,0.35);
+      color: var(--ink-label);
       margin-bottom: 20px;
     }
 
@@ -1542,7 +1568,7 @@
       font-size: 12px;
       font-weight: 500;
       letter-spacing: 0.08em;
-      color: rgba(13,13,13,0.35);
+      color: var(--ink-label);
       padding-top: 3px;
     }
     .learn-body {
@@ -1558,32 +1584,57 @@
     .learn-text {
       font-size: 16px;
       line-height: 1.65;
-      color: rgba(13,13,13,0.55);
+      color: var(--ink-body);
       max-width: 820px;
     }
 
     /* ── NEXT CASE STUDY ── */
-    .next-section { padding: 0 0 120px; background: #F1F1EE; }
-    .next-block { padding-top: 40px; }
+    /* ─── FOOTER (standard across pages) ─── */
+    .site-footer-wrap { background: #fff; position: relative; isolation: isolate; overflow: hidden; }
+    /* The Next sweep carries on through the footer, so no white strip is left under the orange */
+    .site-footer-wrap::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #FF5533; transform: scaleX(0); transform-origin: left; transition: transform .7s cubic-bezier(.77,0,.175,1); }
+    body:has(.next-section:hover) .site-footer-wrap::before, body:has(.next-section:focus-within) .site-footer-wrap::before { transform: scaleX(1); }
+    .site-footer-wrap .footer-copy, .site-footer-wrap .footer-note, .site-footer-wrap .footer-note a { transition: color .4s ease .1s, text-decoration-color .4s ease .1s; }
+    body:has(.next-section:hover) .site-footer-wrap :is(.footer-copy, .footer-note, .footer-note a), body:has(.next-section:focus-within) .site-footer-wrap :is(.footer-copy, .footer-note, .footer-note a) { color: rgba(255,255,255,0.85); text-decoration-color: rgba(255,255,255,0.5); }
+    @media (prefers-reduced-motion: reduce) { .site-footer-wrap::before { transition: none; } }
+    .site-footer { padding: 24px 56px 40px; max-width: 1312px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .footer-copy, .footer-note { font-size: 14px; color: rgba(13,13,13,0.45); letter-spacing: 0.01em; }
+    .footer-note a { color: inherit; text-decoration: underline; text-decoration-color: rgba(13,13,13,0.3); text-underline-offset: 3px; transition: color 0.2s ease, text-decoration-color 0.2s ease; }
+    .footer-note a:hover { color: #0D0D0D; text-decoration-color: #0D0D0D; }
+    @media (max-width: 768px) { .site-footer { padding: 28px 24px; flex-direction: column; gap: 12px; text-align: center; } }
+    .next-section { padding: 0 0 80px; background: #fff; border-top: 1px solid rgba(13,13,13,0.1); }
+    .next-block { padding-top: 80px; }
     .next-label {
       font-size: 14px; font-weight: 400; letter-spacing: 0.14em;
-      text-transform: uppercase; color: rgba(13,13,13,0.38);
+      text-transform: uppercase; color: var(--ink-label);
       margin-bottom: 36px;
     }
-    .next-num { font-size: 14px; font-weight: 400; letter-spacing: 0.06em; color: rgba(13,13,13,0.38); margin-bottom: 12px; }
+    .next-num { font-size: 14px; font-weight: 400; letter-spacing: 0.06em; color: var(--ink-label); margin-bottom: 12px; }
     .next-title {
       font-family: var(--font-display);
       font-size: 40px; font-weight: 400; letter-spacing: -0.02em; line-height: 1.15;
       color: var(--ink-display); margin-bottom: 16px;
     }
     .next-title a { color: inherit; text-decoration: none; }
-    .next-tags { font-size: 16px; font-weight: 400; line-height: 1.65; color: rgba(13,13,13,0.55); margin-bottom: 28px; }
+    .next-tags { font-size: 16px; font-weight: 400; line-height: 1.65; color: var(--ink-body); margin-bottom: 28px; }
     .next-cta {
       font-size: 16px; font-weight: 400; color: var(--ink-title);
       text-decoration: none; border-bottom: 1px solid rgba(13,13,13,0.25);
       padding-bottom: 2px; transition: border-color 0.2s ease;
     }
     .next-cta:hover { border-color: var(--ink-title); }
+    /* Next project: tinted band, sweeps to orange on hover, whole band is the link */
+    .next-section { position: relative; isolation: isolate; overflow: hidden; background: #fff; border-top: 1px solid rgba(13,13,13,0.1); }
+    .next-section::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #FF5533; transform: scaleX(0); transform-origin: left; transition: transform .7s cubic-bezier(.77,0,.175,1); }
+    .next-section:hover::before, .next-section:focus-within::before { transform: scaleX(1); }
+    .next-title a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+    .next-title a:focus-visible { outline: none; }
+    .next-section:has(a:focus-visible) { outline: 2px solid #0D0D0D; outline-offset: -6px; }
+    .next-label, .next-num, .next-title, .next-tags, .next-cta { transition: color .4s ease .1s, border-color .4s ease .1s; }
+    .next-section:hover .next-label, .next-section:hover .next-num, .next-section:hover .next-tags, .next-section:focus-within .next-label, .next-section:focus-within .next-num, .next-section:focus-within .next-tags { color: rgba(255,255,255,0.85); }
+    .next-section:hover .next-title, .next-section:hover .next-cta, .next-section:focus-within .next-title, .next-section:focus-within .next-cta { color: #fff; border-color: #fff; }
+    @media (prefers-reduced-motion: reduce) { .next-section::before { transition: none; } }
+
 
     .cs-closing {
       background: #0D0D12;
@@ -1623,7 +1674,7 @@
 
     .score-showcase-header { margin-bottom: 64px; }
     .score-showcase-header .cs-headline { margin-bottom: 20px; }
-    .score-showcase-header .cs-lead { font-size: 16px; font-weight: 400; line-height: 1.65; color: rgba(13,13,13,0.55); }
+    .score-showcase-header .cs-lead { font-size: 16px; font-weight: 400; line-height: 1.65; color: var(--ink-body); }
 
     .score-showcase-card {
       background: #fff;
@@ -1644,7 +1695,7 @@
       font-family: var(--font);
       font-size: 14px;
       font-weight: 400;
-      color: rgba(13,13,13,0.38);
+      color: var(--ink-label);
       padding: 20px 0;
       margin-right: 28px;
       background: none;
@@ -1695,7 +1746,7 @@
       font-size: 16px;
       font-weight: 400;
       line-height: 1.65;
-      color: rgba(13,13,13,0.55);
+      color: var(--ink-body);
     }
 
     .score-mockup-col {
@@ -1780,7 +1831,7 @@
       align-items: center;
       justify-content: center;
       font-size: 14px;
-      color: rgba(13,13,13,0.38);
+      color: var(--ink-label);
     }
     @keyframes simFade { from { opacity: 0; } to { opacity: 1; } }
     @media (prefers-reduced-motion: reduce) { .sim-showcase .tabset-panel.is-active { animation: none; } }
@@ -1793,7 +1844,7 @@
     .bridge-tabs { display: flex; padding: 0; }
     .bridge-tab {
       font-family: var(--font); font-size: 14px; font-weight: 400;
-      color: rgba(13,13,13,0.38);
+      color: var(--ink-label);
       padding: 20px 0; margin-right: 28px;
       background: none; border: none; border-bottom: 2px solid transparent;
       cursor: pointer; transition: color 0.2s, border-color 0.2s;
@@ -1818,7 +1869,7 @@
       letter-spacing: -0.02em; color: var(--ink-title); line-height: 1.2; margin-bottom: 8px;
     }
     .bridge-text {
-      font-size: 16px; line-height: 1.65; color: rgba(13,13,13,0.55);
+      font-size: 16px; line-height: 1.65; color: var(--ink-body);
       max-width: 40ch;
     }
     .bridge-media { display: none; align-items: center; justify-content: center; width: 100%; }
@@ -1828,7 +1879,7 @@
       display: flex; align-items: center; justify-content: center;
       border: 1px dashed rgba(13,13,13,0.14);
       border-radius: 16px;
-      font-size: 14px; color: rgba(13,13,13,0.38);
+      font-size: 14px; color: var(--ink-label);
       overflow: hidden;
     }
     .bridge-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -1854,11 +1905,11 @@
     }
     .bridge-table th {
       font-size: 10px; font-weight: 600; letter-spacing: 0.12em;
-      text-transform: uppercase; color: rgba(13,13,13,0.35);
+      text-transform: uppercase; color: var(--ink-label);
       padding-top: 0; padding-bottom: 16px;
     }
     .bridge-table td {
-      font-size: 15px; line-height: 1.55; color: rgba(13,13,13,0.55);
+      font-size: 15px; line-height: 1.55; color: var(--ink-body);
     }
     .bridge-table td:first-child {
       color: var(--ink-title); font-weight: 600; font-size: 16px;
@@ -1921,14 +1972,14 @@
       position: relative; display: flex; align-items: center; justify-content: flex-end;
       background: none; border: 0; padding: 4px 0; cursor: pointer;
       font-family: var(--font-display); font-size: 11px; line-height: 1;
-      color: rgba(13,13,13,0.38); transition: color 0.25s ease;
+      color: var(--ink-label); transition: color 0.25s ease;
     }
     .rail-item:hover { color: rgba(13,13,13,0.7); }
     .rail-item.is-active { color: var(--orange); }
     .rail-label {
       position: absolute; right: calc(100% + 14px); white-space: nowrap;
       font-family: var(--font); font-size: 12px; font-weight: 400; letter-spacing: 0;
-      color: rgba(13,13,13,0.55);
+      color: var(--ink-body);
       opacity: 0; transform: translateX(6px); transition: opacity 0.25s ease, transform 0.25s ease;
       pointer-events: none;
     }
@@ -2063,7 +2114,7 @@
       width: fit-content;
     }
     .sph-divider { height: 1px; background: #F0F0F0; margin: 0 12px 10px; }
-    .sph-factors-label { font-size: 8px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(13,13,13,0.35); padding: 0 14px 8px; }
+    .sph-factors-label { font-size: 8px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-label); padding: 0 14px 8px; }
     .sph-factor {
       display: flex; align-items: center; justify-content: space-between;
       padding: 7px 14px;
@@ -2150,55 +2201,56 @@
   <!-- ─────────────── 01 — THE CHALLENGE ─────────────── -->
   <section class="cs-section" id="challenge" style="background:#fff; overflow:hidden;">
     <div class="cs-inner">
+      <div class="chapter-mark cs-reveal" role="img" aria-label="Chapter 1 of 7: Why were people giving up?"><span class="chapter-num" aria-hidden="true">01</span><span class="chapter-title" aria-hidden="true">Why were people giving up?</span></div>
 
       <div class="chal-v2">
 
         <!-- Left: eyebrow + headline + tab list -->
         <div class="chal-left">
           <p class="chal-eyebrow cs-reveal">The Challenge</p>
-          <h2 class="chal-headline cs-reveal d1">A broken user<br>experience.</h2>
+          <h2 class="chal-headline cs-reveal d1">People gave up before<br>they got anywhere.</h2>
 
           <ul class="chal-tabs" id="chalTabs">
 
             <li class="chal-tab is-active" data-idx="0"
-                data-title="Onboarding that loses users"
-                data-body="A broken journey drives high enrollment form abandonment.">
+                data-title="Sign-up that lost people"
+                data-body="Too many steps, so people quit the sign-up form halfway.">
               <div class="chal-tab-inner">
                 <span class="chal-tab-num">01</span>
-                <span class="chal-tab-title">Onboarding that loses users</span>
+                <span class="chal-tab-title">Sign-up that lost people</span>
                 <span class="chal-tab-arrow">→</span>
               </div>
               <div class="chal-tab-track"><div class="chal-tab-bar"></div></div>
             </li>
 
             <li class="chal-tab" data-idx="1"
-                data-title="An experience built around complexity"
-                data-body="Outdated interfaces and too much content overwhelm users.">
+                data-title="Too much on every screen"
+                data-body="Dated screens and walls of text wore people out.">
               <div class="chal-tab-inner">
                 <span class="chal-tab-num">02</span>
-                <span class="chal-tab-title">An experience built around complexity</span>
+                <span class="chal-tab-title">Too much on every screen</span>
                 <span class="chal-tab-arrow">↗</span>
               </div>
               <div class="chal-tab-track"><div class="chal-tab-bar"></div></div>
             </li>
 
             <li class="chal-tab" data-idx="2"
-                data-title="Engagement ends after the transaction"
-                data-body="CIBIL lacked a compelling model to bring users back regularly.">
+                data-title="Nothing to come back for"
+                data-body="Once people paid, CIBIL gave them no reason to return.">
               <div class="chal-tab-inner">
                 <span class="chal-tab-num">03</span>
-                <span class="chal-tab-title">Engagement ends after the transaction</span>
+                <span class="chal-tab-title">Nothing to come back for</span>
                 <span class="chal-tab-arrow">↗</span>
               </div>
               <div class="chal-tab-track"><div class="chal-tab-bar"></div></div>
             </li>
 
             <li class="chal-tab" data-idx="3"
-                data-title="Credit made harder to understand"
-                data-body="Core products remained unclear and inaccessible to Tier 2 & 3 audiences.">
+                data-title="Credit, made harder"
+                data-body="Core products stayed confusing, especially for people outside the big cities.">
               <div class="chal-tab-inner">
                 <span class="chal-tab-num">04</span>
-                <span class="chal-tab-title">Credit made harder to understand</span>
+                <span class="chal-tab-title">Credit, made harder</span>
                 <span class="chal-tab-arrow">↗</span>
               </div>
               <div class="chal-tab-track"><div class="chal-tab-bar"></div></div>
@@ -2208,7 +2260,7 @@
 
           <!-- Description block — updates with active tab -->
           <div class="chal-desc" id="chalDesc">
-            <p class="chal-desc-body" id="chalDescBody">A broken journey drives high enrollment form abandonment.</p>
+            <p class="chal-desc-body" id="chalDescBody">Too many steps, so people quit the sign-up form halfway.</p>
           </div>
 
         </div>
@@ -2217,19 +2269,19 @@
         <div class="chal-img-panel">
           <img class="chal-img is-active"
                src="../CIBIL/Enrollement.png"
-               alt="Onboarding that loses users">
+               alt="Sign-up that lost people">
           <img class="chal-img"
                src="../CIBIL/web and mobile.png"
-               alt="An experience built around complexity"
+               alt="Too much on every screen"
                style="width: 88%; margin-top: 84px;">
           <img class="chal-img"
                src="../CIBIL/engagement-drop.svg"
-               alt="Engagement ends after the transaction"
+               alt="Nothing to come back for"
                style="width: 100%; margin: 120px auto 0;">
           <img class="chal-img"
                src="../CIBIL/Score simulator.png"
-               alt="Credit made harder to understand">
-          <span class="chal-img-caption" id="chalCaption">Onboarding that loses users</span>
+               alt="Credit, made harder">
+          <span class="chal-img-caption" id="chalCaption">Sign-up that lost people</span>
           <span class="chal-img-counter" id="chalCounter">01 / 04</span>
         </div>
 
@@ -2241,12 +2293,13 @@
   <!-- ─────────────── HEURISTIC EVALUATION ─────────────── -->
   <section class="cs-section" id="heuristic" style="background:#F1F1EE;">
     <div class="cs-inner">
+      <div class="chapter-mark cs-reveal" role="img" aria-label="Chapter 2 of 7: Where did it hurt?"><span class="chapter-num" aria-hidden="true">02</span><span class="chapter-title" aria-hidden="true">Where did it hurt?</span></div>
 
       <!-- Headline + sublead -->
       <div class="heur-grid cs-reveal">
-        <h2 class="heur-headline">Users worked too hard<br>to get value.</h2>
+        <h2 class="heur-headline">People worked too hard<br>for too little.</h2>
       </div>
-      <p class="heur-sublead cs-reveal">67 usability issues across the experience revealed friction in understanding credit, finding information, completing tasks and staying engaged.</p>
+      <p class="heur-sublead cs-reveal">We found 67 usability issues. Together they made it hard to understand credit, find things, finish tasks and stick around.</p>
 
       <div class="heur-table-wrap cs-reveal d1">
         <table class="heur-table">
@@ -2261,42 +2314,42 @@
           <tbody>
             <tr>
               <td>Understand my credit</td>
-              <td>Score and report information lacked clarity and readability</td>
+              <td>Scores and reports were hard to read</td>
               <td>2.3</td><td>3.3–4.5</td>
             </tr>
             <tr>
               <td>Find what I need</td>
-              <td>Dense navigation made important journeys harder to discover</td>
+              <td>Important tasks hid behind dense menus</td>
               <td>2.5</td><td>3.5–4.5</td>
             </tr>
             <tr>
               <td>Get started easily</td>
-              <td>Onboarding introduced friction before users could reach value</td>
+              <td>Sign-up got in the way before anything useful happened</td>
               <td>3.0</td><td>3.0–4.5</td>
             </tr>
             <tr>
               <td>Complete my task</td>
-              <td>Key actions like account management and disputes lacked a seamless flow</td>
+              <td>Disputes and account changes kept breaking off midway</td>
               <td>3.2</td><td>3.5–4.0</td>
             </tr>
             <tr>
               <td>Know what matters</td>
-              <td>Notifications and alerts didn't consistently guide users toward relevant actions</td>
+              <td>Alerts rarely told people what to do next</td>
               <td>2.5</td><td>3.0–4.0</td>
             </tr>
             <tr>
               <td>Use it anywhere</td>
-              <td>Mobile experience wasn't designed around today's user expectations</td>
+              <td>The mobile app felt years behind</td>
               <td>3.0</td><td>3.5–4.5</td>
             </tr>
             <tr>
               <td>Feel confident</td>
-              <td>Trust, transparency and next-step guidance were inconsistent</td>
+              <td>People weren't sure what was happening, or what came next</td>
               <td>2.5</td><td>3.0–4.0</td>
             </tr>
             <tr>
               <td>Keep coming back</td>
-              <td>The experience was largely transactional, with limited reasons to re-engage</td>
+              <td>Pay, check, leave. Nothing to come back for</td>
               <td><span class="heur-na">—</span></td><td><span class="heur-na">—</span></td>
             </tr>
           </tbody>
@@ -2318,26 +2371,26 @@
 
         <div class="met-card">
           <div class="met-num"><span class="met-val" data-target="37" data-suffix="%">0</span><span class="met-unit">%</span></div>
-          <h3 class="met-title">Onboarding that lost users</h3>
-          <p class="met-body">The sign-up and verification flow had too many steps, unclear progress cues, and no recovery path — causing nearly 4 in 10 users to give up before reaching the product.</p>
+          <h3 class="met-title">Sign-up lost 4 in 10 people</h3>
+          <p class="met-body">Too many steps, no sense of progress, no way back from a mistake. Nearly 4 in 10 people gave up before they reached the product.</p>
         </div>
 
         <div class="met-card">
           <div class="met-num"><span class="met-val" data-target="61" data-suffix="%">0</span><span class="met-unit">%</span></div>
-          <h3 class="met-title">Journeys too hard to find</h3>
-          <p class="met-body">Key actions — raising a dispute, downloading a report, renewing a subscription — were buried under a dense navigation structure that didn't match how users thought about their tasks.</p>
+          <h3 class="met-title">Tasks too hard to find</h3>
+          <p class="met-body">Raising a dispute, downloading a report, renewing a plan. All buried in menus that didn't match how people think.</p>
         </div>
 
         <div class="met-card">
           <div class="met-num"><span class="met-val" data-target="48" data-suffix="%">0</span><span class="met-unit">%</span></div>
           <h3 class="met-title">Reports left unread</h3>
-          <p class="met-body">The credit report was the product's most critical asset, yet its layout, terminology and lack of guidance left nearly half of users closing it before they reached the insights they came for.</p>
+          <p class="met-body">The report is the product. Yet nearly half of people closed it before they reached the part they came for.</p>
         </div>
 
         <div class="met-card">
           <div class="met-num"><span class="met-val" data-target="2" data-decimals="1" data-target-raw="2.8">0</span><span class="met-unit">/5</span></div>
-          <h3 class="met-title">Below industry benchmark</h3>
-          <p class="met-body">User reviews consistently surfaced frustration with reliability, readability and task completion. The best-in-class competitor sat at 4.2 — a gap that reflected years of accumulated UX debt.</p>
+          <h3 class="met-title">Behind the competition</h3>
+          <p class="met-body">Reviews kept circling back to the same things: reliability, readability, unfinished tasks. The best competitor rated 4.2. Years of UX debt had opened the gap.</p>
         </div>
 
       </div>
@@ -2347,8 +2400,9 @@
   <!-- ─────────────── 02 — TRANSFORMATION ─────────────── -->
   <section class="cs-section" id="transformation" style="background:#fff;">
     <div class="cs-inner">
+      <div class="chapter-mark cs-reveal" role="img" aria-label="Chapter 3 of 7: What would guide the fix?"><span class="chapter-num" aria-hidden="true">03</span><span class="chapter-title" aria-hidden="true">What would guide the fix?</span></div>
 
-      <p class="cs-label cs-reveal">Reimagining the experience</p>
+      <p class="cs-label cs-reveal">Where we started</p>
 
       <div class="cs-two-col" style="margin-bottom: 80px;">
         <h2 class="cs-headline cs-reveal">Four ideas that<br>shaped the work.</h2>
@@ -2363,28 +2417,28 @@
             <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
           </span>
           <p class="cp-title">Make credit simple</p>
-          <p class="cp-text">Turn complex credit information into something people can quickly understand and act on.</p>
+          <p class="cp-text">Turn credit data into something people get at a glance, and can act on.</p>
         </div>
         <div class="cp-card cs-reveal d1">
           <span class="cp-icon">
             <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
           </span>
-          <p class="cp-title">Design for every user</p>
-          <p class="cp-text">Remove friction and make key journeys easier for users across different levels of digital confidence.</p>
+          <p class="cp-title">Design for everyone</p>
+          <p class="cp-text">Make key tasks easy, however comfortable someone is with a phone.</p>
         </div>
         <div class="cp-card cs-reveal d2">
           <span class="cp-icon">
             <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg>
           </span>
           <p class="cp-title">Build for what's next</p>
-          <p class="cp-text">Design foundations that can scale with AI, automation and emerging CIBIL capabilities.</p>
+          <p class="cp-text">Lay foundations that can take AI, automation and new CIBIL products later.</p>
         </div>
         <div class="cp-card cs-reveal d3">
           <span class="cp-icon">
             <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg>
           </span>
-          <p class="cp-title">Make CIBIL habit-forming</p>
-          <p class="cp-text">Turn one-time credit interactions into an engaging, rewarding journey that encourages users to learn, improve and return.</p>
+          <p class="cp-title">Give people a reason to return</p>
+          <p class="cp-text">Turn a one-off score check into something people learn from, improve on and come back to.</p>
         </div>
       </div>
 
@@ -2394,10 +2448,11 @@
   <!-- Score Showcase -->
   <section class="cs-section score-showcase-section" id="score-showcase" style="background:#fff;">
     <div class="cs-inner">
+      <div class="chapter-mark cs-reveal" role="img" aria-label="Chapter 4 of 7: What did we rebuild?"><span class="chapter-num" aria-hidden="true">04</span><span class="chapter-title" aria-hidden="true">What did we rebuild?</span></div>
 
       <div class="score-showcase-header cs-reveal">
-        <h2 class="cs-headline">Making the entire CIBIL<br>experience easier to use.</h2>
-        <p class="cs-lead">We rethought the entire app — from navigation and feature discovery to how users understand and act on their credit.</p>
+        <h2 class="cs-headline">Rebuilding the app around<br>what people came to do.</h2>
+        <p class="cs-lead">We rethought everything: the navigation, how features get found, and how people read and act on their credit.</p>
       </div>
 
       <div class="score-showcase-card cs-reveal">
@@ -2414,16 +2469,16 @@
           <div class="score-feat-col score-feat-before" style="display:none;">
 
             <div class="score-feat-item">
-              <p class="score-feat-title">Too many competing features</p>
-              <p class="score-feat-text">Too many features competing for attention, making it hard to know where to start.</p>
+              <p class="score-feat-title">Everything at once</p>
+              <p class="score-feat-text">Every feature shouted for attention. Nobody knew where to start.</p>
             </div>
             <div class="score-feat-item">
-              <p class="score-feat-title">Journeys buried in navigation</p>
-              <p class="score-feat-text">Important journeys were buried in complex navigation and hard to discover.</p>
+              <p class="score-feat-title">Tasks buried in menus</p>
+              <p class="score-feat-text">The important stuff was hard to find.</p>
             </div>
             <div class="score-feat-item">
-              <p class="score-feat-title">Data without guidance</p>
-              <p class="score-feat-text">Credit information felt more like raw data than something you could understand and act on.</p>
+              <p class="score-feat-title">Data, no advice</p>
+              <p class="score-feat-text">Credit information read like raw data, not something you could act on.</p>
             </div>
           </div>
 
@@ -2431,16 +2486,16 @@
           <div class="score-feat-col score-feat-after">
 
             <div class="score-feat-item">
-              <p class="score-feat-title">Clarity from the start</p>
-              <p class="score-feat-text">A clearer structure makes key features easier to find, reducing decision fatigue.</p>
+              <p class="score-feat-title">Clear from the start</p>
+              <p class="score-feat-text">A simpler structure and fewer choices on every screen.</p>
             </div>
             <div class="score-feat-item">
-              <p class="score-feat-title">Connected journeys</p>
-              <p class="score-feat-text">Connected journeys help users move naturally between features without getting lost.</p>
+              <p class="score-feat-title">One thing leads to the next</p>
+              <p class="score-feat-text">Tasks link up naturally, so nobody gets lost.</p>
             </div>
             <div class="score-feat-item">
-              <p class="score-feat-title">Information as action</p>
-              <p class="score-feat-text">Clearer content turns credit information into useful, concrete next steps.</p>
+              <p class="score-feat-title">Every number, a next step</p>
+              <p class="score-feat-text">Each piece of credit information now tells you what to do about it.</p>
             </div>
           </div>
 
@@ -2474,8 +2529,8 @@
     <div class="cs-inner">
 
       <div class="score-showcase-header cs-reveal">
-        <h2 class="cs-headline">Making credit<br>more engaging.</h2>
-        <p class="cs-lead">We introduced gamification as a way to improve product discovery,<br>make credit easier to learn, and encourage healthier habits over time.</p>
+        <h2 class="cs-headline">Making credit worth<br>coming back to.</h2>
+        <p class="cs-lead">We added game mechanics to help people find features,<br>learn about credit and build better habits.</p>
       </div>
 
       <div class="score-showcase-card cs-reveal">
@@ -2483,16 +2538,16 @@
 
           <div class="score-feat-col">
             <div class="score-feat-item">
-              <p class="score-feat-title">Make discovery part of the experience</p>
-              <p class="score-feat-text">Use progress and exploration to surface useful features users may otherwise overlook.</p>
+              <p class="score-feat-title">Discover by playing</p>
+              <p class="score-feat-text">Progress and exploration surface features people would otherwise miss.</p>
             </div>
             <div class="score-feat-item">
-              <p class="score-feat-title">Learn through action</p>
-              <p class="score-feat-text">Turn abstract credit concepts into simple, interactive experiences that are easier to understand.</p>
+              <p class="score-feat-title">Learn by doing</p>
+              <p class="score-feat-text">Abstract credit ideas become small, hands-on moments.</p>
             </div>
             <div class="score-feat-item">
-              <p class="score-feat-title">Make progress meaningful</p>
-              <p class="score-feat-text">Connect small actions and milestones to visible progress, useful benefits and better credit behaviours.</p>
+              <p class="score-feat-title">Progress that pays off</p>
+              <p class="score-feat-text">Small actions add up to visible progress, real benefits and better credit habits.</p>
             </div>
           </div>
 
@@ -2514,8 +2569,8 @@
     <div class="cs-inner">
 
       <div class="score-showcase-header cs-reveal">
-        <h2 class="cs-headline">Making credit reports<br>work for more people.</h2>
-        <p class="cs-lead" style="max-width: 72ch;">We rethought the report experience for users beyond the metros — making credit information easier to understand, navigate and act on.</p>
+        <h2 class="cs-headline">Credit reports<br>anyone can read.</h2>
+        <p class="cs-lead" style="max-width: 72ch;">We rebuilt the report for people beyond the big cities, so it's easier to read, find your way around and act on.</p>
       </div>
 
       <div class="score-showcase-card cs-reveal">
@@ -2528,25 +2583,25 @@
 
           <div class="score-feat-col score-feat-before" style="display:none;">
             <div class="score-feat-item">
-              <p class="score-feat-title">Dense reports assumed high financial familiarity.</p>
+              <p class="score-feat-title">Reports assumed you already understood finance.</p>
             </div>
             <div class="score-feat-item">
-              <p class="score-feat-title">Important information was buried in complex sections.</p>
+              <p class="score-feat-title">What mattered was buried in long sections.</p>
             </div>
             <div class="score-feat-item">
-              <p class="score-feat-title">Users had to interpret what the numbers meant.</p>
+              <p class="score-feat-title">People had to guess what the numbers meant.</p>
             </div>
           </div>
 
           <div class="score-feat-col score-feat-after">
             <div class="score-feat-item">
-              <p class="score-feat-title">Simpler language makes credit<br>easier to understand.</p>
+              <p class="score-feat-title">Plain words make credit<br>easier to read.</p>
             </div>
             <div class="score-feat-item">
-              <p class="score-feat-title">A clearer structure brings<br>important information forward.</p>
+              <p class="score-feat-title">What matters<br>comes first.</p>
             </div>
             <div class="score-feat-item">
-              <p class="score-feat-title">Context and guidance help users<br>know what to do next.</p>
+              <p class="score-feat-title">Every section tells you<br>what to do next.</p>
             </div>
           </div>
 
@@ -2574,8 +2629,8 @@
     <div class="cs-inner">
 
       <div class="score-showcase-header cs-reveal">
-        <h2 class="cs-headline">Evolving the Score Simulator<br>from a tool into a credit guide.</h2>
-        <p class="cs-lead" style="max-width: 72ch;">We redesigned the experience to make score simulation easier to explore today, while opening a path toward more personalised and conversational credit guidance.</p>
+        <h2 class="cs-headline">Turning the Score Simulator<br>into a credit guide.</h2>
+        <p class="cs-lead" style="max-width: 72ch;">Easier to explore today, with room for a more personal, conversational guide tomorrow.</p>
       </div>
 
       <div class="score-showcase-card cs-reveal" data-tabset>
@@ -2589,20 +2644,20 @@
 
           <div class="score-feat-col tabset-panel is-active" data-panel="before">
             <div class="score-feat-item">
-              <p class="score-feat-title">A tool users had to figure out</p>
-              <p class="score-feat-text">Dense information made the simulator feel complex and required users to interpret the experience themselves.</p>
+              <p class="score-feat-title">A tool you had to figure out</p>
+              <p class="score-feat-text">Too much on one screen. People had to work out how it worked.</p>
             </div>
           </div>
           <div class="score-feat-col tabset-panel" data-panel="now">
             <div class="score-feat-item">
-              <p class="score-feat-title">A tool users can explore</p>
-              <p class="score-feat-text">Widget-based interactions break the experience into simple, focused steps and make scenarios easier to understand.</p>
+              <p class="score-feat-title">A tool you can explore</p>
+              <p class="score-feat-text">Small widgets break it into simple steps, so every scenario is easy to follow.</p>
             </div>
           </div>
           <div class="score-feat-col tabset-panel" data-panel="future">
             <div class="score-feat-item">
-              <p class="score-feat-title">A tool users can talk to</p>
-              <p class="score-feat-text">A conversational AI layer could help users explore “what if?” scenarios and turn the simulator into a more personalised credit-learning experience.</p>
+              <p class="score-feat-title">A tool you can talk to</p>
+              <p class="score-feat-text">An AI layer could answer “what if?” questions and turn the simulator into a personal credit coach.</p>
             </div>
           </div>
 
@@ -2621,33 +2676,34 @@
   <!-- Bridging Product and Marketing -->
   <section class="cs-section bridge-section" id="bridge">
     <div class="cs-inner">
+      <div class="chapter-mark cs-reveal" role="img" aria-label="Chapter 5 of 7: Who else had to be on board?"><span class="chapter-num" aria-hidden="true">05</span><span class="chapter-title" aria-hidden="true">Who else had to be on board?</span></div>
 
       <div class="bridge-header cs-reveal">
-        <h2 class="cs-headline">Where product meets marketing,<br>through the user's journey.</h2>
-        <p class="cs-lead">I proposed a shared view of the auto-renewal experience, connecting product, payment and lifecycle communication around the moments that matter to users.</p>
+        <h2 class="cs-headline">Getting product and marketing<br>to tell one story.</h2>
+        <p class="cs-lead">I proposed one shared map of auto-renewal, so product, payments and marketing talked to people at the same moments.</p>
       </div>
 
       <div class="score-showcase-card cs-reveal" data-tabset>
         <div class="bridge-tabs">
-          <button class="bridge-tab is-active" data-tab="flow">Flow</button>
+          <button class="bridge-tab" data-tab="flow">Flow</button>
           <button class="bridge-tab" data-tab="map">Map</button>
-          <button class="bridge-tab" data-tab="experience">Experience</button>
+          <button class="bridge-tab is-active" data-tab="experience">Experience</button>
         </div>
 
         <div class="bridge-body">
           <div class="bridge-copy">
-            <div class="bridge-panel is-active" data-panel="flow">
-              <p class="bridge-text">Mapped the key user moments from payment through renewal.</p>
+            <div class="bridge-panel" data-panel="flow">
+              <p class="bridge-text">Mapped every moment from payment to renewal.</p>
             </div>
             <div class="bridge-panel" data-panel="map">
-              <p class="bridge-text">Defined the touchpoints, owners and communication needs across the journey.</p>
+              <p class="bridge-text">Gave each moment an owner, a channel and a message.</p>
             </div>
-            <div class="bridge-panel" data-panel="experience">
-              <p class="bridge-text">Translated the thinking into clearer payment and renewal touchpoints.</p>
+            <div class="bridge-panel is-active" data-panel="experience">
+              <p class="bridge-text">Turned the map into clearer payment and renewal screens.</p>
             </div>
           </div>
 
-          <div class="bridge-media is-active" data-panel="flow">
+          <div class="bridge-media" data-panel="flow">
             <div class="bridge-media-inner bridge-media-inner--image">
               <img src="../CIBIL/Flow.png" alt="Auto-renewal end-to-end flow">
             </div>
@@ -2728,7 +2784,7 @@
               </table>
             </div>
           </div>
-          <div class="bridge-media" data-panel="experience">
+          <div class="bridge-media is-active" data-panel="experience">
             <div class="bridge-media-inner bridge-media-inner--slider">
               <div class="comp-slider comp-slider--wide" id="bridgeCompSlider">
                 <img class="comp-img comp-img-before" src="../CIBIL/Auto%201.png" alt="Auto-renewal — before" style="clip-path: inset(0 50% 0 0);">
@@ -2751,6 +2807,7 @@
   <!-- Shipped screens -->
   <section class="cs-section shipped-section" id="shipped-screens">
     <div class="cs-inner">
+      <div class="chapter-mark cs-reveal" role="img" aria-label="Chapter 6 of 7: What reached people’s phones?"><span class="chapter-num" aria-hidden="true">06</span><span class="chapter-title" aria-hidden="true">What reached people’s phones?</span></div>
       <div class="shipped-header cs-reveal">
         <h2 class="cs-headline">The screens that shipped</h2>
         <div class="shipped-nav">
@@ -2774,27 +2831,28 @@
   <!-- Learnings -->
   <section class="learn-section" id="lessons">
     <div class="cs-inner">
-      <h2 class="learn-headline cs-reveal">Lessons in leading<br>through complexity</h2>
+      <div class="chapter-mark cs-reveal" role="img" aria-label="Chapter 7 of 7: What did leading teach me?"><span class="chapter-num" aria-hidden="true">07</span><span class="chapter-title" aria-hidden="true">What did leading teach me?</span></div>
+      <h2 class="learn-headline cs-reveal">What this project<br>taught me about leading</h2>
       <div class="learn-list">
         <div class="learn-item cs-reveal">
           <span class="learn-num">01</span>
           <div class="learn-body">
-            <p class="learn-title">Aligning people around the problem</p>
-            <p class="learn-text">I learned that strong leadership starts with creating shared clarity around the problem, not jumping to solutions.</p>
+            <p class="learn-title">Agree on the problem first</p>
+            <p class="learn-text">Good leadership starts with everyone seeing the same problem. Solutions can wait.</p>
           </div>
         </div>
         <div class="learn-item cs-reveal d1">
           <span class="learn-num">02</span>
           <div class="learn-body">
-            <p class="learn-title">Making complexity actionable</p>
-            <p class="learn-text">I learned to turn a complex product, diverse users and competing needs into a clear direction the team could act on.</p>
+            <p class="learn-title">Make complexity usable</p>
+            <p class="learn-text">A big product, many kinds of people, competing asks. My job was to turn that into one direction the team could run with.</p>
           </div>
         </div>
         <div class="learn-item cs-reveal d2">
           <span class="learn-num">03</span>
           <div class="learn-body">
-            <p class="learn-title">Connecting design to outcomes</p>
-            <p class="learn-text">I learned to move the conversation from interfaces to adoption, engagement and the broader impact design can create.</p>
+            <p class="learn-title">Talk outcomes, not screens</p>
+            <p class="learn-text">I learned to steer conversations away from interfaces and toward adoption, engagement and what the design actually changed.</p>
           </div>
         </div>
       </div>
@@ -2807,12 +2865,18 @@
       <div class="next-block cs-reveal">
         <p class="next-label">Next</p>
         <p class="next-num">02</p>
-        <h2 class="next-title"><a href="../index.html#works">How do Indians decide who to trust with their money?</a></h2>
-        <p class="next-tags">Fintech · Research</p>
-        <a class="next-cta" href="../index.html#works">Read case study <span aria-hidden="true">&rarr;</span></a>
+        <h2 class="next-title"><a href="../Kubix/">Helping students find their path with industry mentors</a></h2>
+        <p class="next-tags">Edtech · Web &amp; Mobile</p>
+        <a class="next-cta" href="../Kubix/">Read case study <span aria-hidden="true">&rarr;</span></a>
       </div>
     </div>
   </section>
+
+  <footer class="site-footer-wrap"><div class="site-footer">
+    <span class="footer-copy">© 2026 Amit Jaiswal. All rights reserved.</span>
+    <span class="footer-note">Built with <a href="https://lenis.darkroom.engineering" target="_blank" rel="noopener">Lenis</a>, <a href="https://gsap.com" target="_blank" rel="noopener">GSAP</a>, <a href="https://www.typescriptlang.org" target="_blank" rel="noopener">TypeScript</a> and <a href="https://www.anthropic.com/claude-code" target="_blank" rel="noopener">Claude Code</a>.</span>
+  </div></footer>
+
 
 
   <!-- Lenis smooth scroll -->
